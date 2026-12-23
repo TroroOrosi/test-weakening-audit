@@ -1,0 +1,3414 @@
+{
+  "schema_version": "1.0",
+  "collected_at_utc": "2026-12-23T21:49:49.517499+00:00",
+  "protocol": {
+    "target_pairs": 20,
+    "max_per_repo": 2,
+    "ai_queries": [
+      "is:pr is:merged author:app/copilot-swe-agent language:python",
+      "is:pr is:merged \"Generated with [Claude Code]\" language:python",
+      "is:pr is:merged author:app/devin-ai-integration language:python"
+    ],
+    "inclusion_rule": "Merged PR modifying/removing/renaming >=1 existing Python test file, paired 1:1 with nearest merged non-bot non-AI PR in the exact same repository modifying >=1 existing Python test file.",
+    "checked_ai_candidates": 194,
+    "api_requests": 956,
+    "diff_base": "merge_base_commit.sha from GitHub compare/{base}...{head} (3-dot base to avoid stale-base false positives)",
+    "stale_base_prs_avoided": 6
+  },
+  "pairs": [
+    {
+      "pair_id": 1,
+      "repo": "jeffrey82221/twstock_api",
+      "agent_source": "copilot-swe-agent",
+      "ai_pr": {
+        "repo": "jeffrey82221/twstock_api",
+        "number": 76,
+        "url": "https://github.com/jeffrey82221/twstock_api/pull/76",
+        "title": "Improve POC SQL investigation workflow",
+        "author": "Copilot",
+        "merged_at": "2026-11-23T04:55:51Z",
+        "base_sha": "a83530c09c2a65d29fcb591296e11d0c1a06ba96",
+        "merge_base_sha": "a83530c09c2a65d29fcb591296e11d0c1a06ba96",
+        "head_sha": "635d4c13cb777edcf2ff30ad9e54465dcc7e746b",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/live_sql/test_sql_select_one_row.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 1,
+              "tests_after": 1,
+              "assertions_before": 5,
+              "assertions_after": 5,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 1,
+              "suppressions_after": 1,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "jeffrey82221/twstock_api",
+        "number": 53,
+        "url": "https://github.com/jeffrey82221/twstock_api/pull/53",
+        "title": "feat: add TWSE SBL history endpoint",
+        "author": "mac-vscode-bot",
+        "merged_at": "2026-09-23T15:23:19Z",
+        "base_sha": "3ce953efe7b19d8637322f38847f9f325f24bbc6",
+        "merge_base_sha": "3ce953efe7b19d8637322f38847f9f325f24bbc6",
+        "head_sha": "8d81e3e6d512ff43d37f9aa771db09bfed1d8895",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/test_finmind_news_source.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 2,
+              "tests_after": 3,
+              "assertions_before": 6,
+              "assertions_after": 8,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 2,
+              "mocks_after": 4
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 2,
+      "repo": "SonySemiconductorSolutions/mct-model-optimization",
+      "agent_source": "copilot-swe-agent",
+      "ai_pr": {
+        "repo": "SonySemiconductorSolutions/mct-model-optimization",
+        "number": 1699,
+        "url": "https://github.com/SonySemiconductorSolutions/mct-model-optimization/pull/1699",
+        "title": "Backport eight commits to release_v2.6.2",
+        "author": "Copilot",
+        "merged_at": "2026-10-28T02:06:05Z",
+        "base_sha": "85c6bbce82332599f1b28cb4cb29d4b80ab54021",
+        "merge_base_sha": "85c6bbce82332599f1b28cb4cb29d4b80ab54021",
+        "head_sha": "95ab036e70d6965bc63096716590c1e43d1ce69f",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests_pytest/common_tests/unit_tests/target_platform_capabilities/test_sdsp_api.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 2,
+              "tests_after": 2,
+              "assertions_before": 1,
+              "assertions_after": 1,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "SonySemiconductorSolutions/mct-model-optimization",
+        "number": 1701,
+        "url": "https://github.com/SonySemiconductorSolutions/mct-model-optimization/pull/1701",
+        "title": "Add missing SDSP 3.19 API tests to main",
+        "author": "YingYang-YY",
+        "merged_at": "2026-11-04T01:45:34Z",
+        "base_sha": "73e98ee14f5ee9313c12b0846338addca1cff98d",
+        "merge_base_sha": "73e98ee14f5ee9313c12b0846338addca1cff98d",
+        "head_sha": "45109928544843dbd23816194ae55b326f163c78",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests_pytest/common_tests/unit_tests/target_platform_capabilities/test_sdsp_api.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 2,
+              "tests_after": 2,
+              "assertions_before": 1,
+              "assertions_after": 1,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 3,
+      "repo": "FlynntKnapp-Portfolio/planit-mini",
+      "agent_source": "copilot-swe-agent",
+      "ai_pr": {
+        "repo": "FlynntKnapp-Portfolio/planit-mini",
+        "number": 28,
+        "url": "https://github.com/FlynntKnapp-Portfolio/planit-mini/pull/28",
+        "title": "Add time tracking fields to WorkOrder and ActivityInstance models",
+        "author": "Copilot",
+        "merged_at": "2026-01-19T09:34:18Z",
+        "base_sha": "d2f72375679a6757a998d38bbf12ff16d4f5f3ea",
+        "merge_base_sha": "d2f72375679a6757a998d38bbf12ff16d4f5f3ea",
+        "head_sha": "eb48f4fe70cbed3e888f28e4849dce4ec5a7223d",
+        "existing_test_files_total": 2,
+        "existing_test_files_audited": 2,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "work/tests/test_admin.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 11,
+              "tests_after": 11,
+              "assertions_before": 47,
+              "assertions_after": 47,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "work/tests/test_models.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 9,
+              "tests_after": 11,
+              "assertions_before": 26,
+              "assertions_after": 30,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 1,
+              "suppressions_after": 1,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "FlynntKnapp-Portfolio/planit-mini",
+        "number": 29,
+        "url": "https://github.com/FlynntKnapp-Portfolio/planit-mini/pull/29",
+        "title": "Feature 28",
+        "author": "brucestull",
+        "merged_at": "2026-01-19T09:34:16Z",
+        "base_sha": "d2f72375679a6757a998d38bbf12ff16d4f5f3ea",
+        "merge_base_sha": "d2f72375679a6757a998d38bbf12ff16d4f5f3ea",
+        "head_sha": "eb48f4fe70cbed3e888f28e4849dce4ec5a7223d",
+        "existing_test_files_total": 2,
+        "existing_test_files_audited": 2,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "work/tests/test_admin.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 11,
+              "tests_after": 11,
+              "assertions_before": 47,
+              "assertions_after": 47,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "work/tests/test_models.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 9,
+              "tests_after": 11,
+              "assertions_before": 26,
+              "assertions_after": 30,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 1,
+              "suppressions_after": 1,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 4,
+      "repo": "gensyn/ssh_command",
+      "agent_source": "copilot-swe-agent",
+      "ai_pr": {
+        "repo": "gensyn/ssh_command",
+        "number": 62,
+        "url": "https://github.com/gensyn/ssh_command/pull/62",
+        "title": "Fix SSH service validation and documentation",
+        "author": "Copilot",
+        "merged_at": "2026-12-22T10:55:51Z",
+        "base_sha": "af64ba1c6135f3122c4bafe07a75beaeb678e196",
+        "merge_base_sha": "af64ba1c6135f3122c4bafe07a75beaeb678e196",
+        "head_sha": "11e1b957b4e16325677bd3a878d6eb8d69f5e4e9",
+        "existing_test_files_total": 2,
+        "existing_test_files_audited": 2,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/unit_tests/test_coordinator.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 11,
+              "tests_after": 13,
+              "assertions_before": 21,
+              "assertions_after": 23,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 12,
+              "mocks_after": 13
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/unit_tests/test_validate_service_data.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 10,
+              "tests_after": 12,
+              "assertions_before": 12,
+              "assertions_after": 16,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 3,
+              "mocks_after": 3
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "gensyn/ssh_command",
+        "number": 75,
+        "url": "https://github.com/gensyn/ssh_command/pull/75",
+        "title": "Merge",
+        "author": "gensyn",
+        "merged_at": "2026-12-22T10:06:10Z",
+        "base_sha": "ecaf25acadfd09e62425893bdb3e01c917ee9a91",
+        "merge_base_sha": "f3b773d5485468129452311c6c099a538ff18860",
+        "head_sha": "af64ba1c6135f3122c4bafe07a75beaeb678e196",
+        "existing_test_files_total": 2,
+        "existing_test_files_audited": 2,
+        "high_count": 1,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": true,
+        "flagged_any": true,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [
+          "test_removed"
+        ],
+        "files": [
+          {
+            "filepath": "tests/integration_tests/test_integration.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 30,
+              "tests_after": 30,
+              "assertions_before": 52,
+              "assertions_after": 52,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 37,
+              "mocks_after": 37
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/unit_tests/test_async_execute.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "test_removed",
+                "severity": "high",
+                "test_name": "TestAsyncExecute.test_empty_passphrase_is_forwarded_to_connect",
+                "before_line": 185,
+                "after_line": null,
+                "detail": "Existing test `TestAsyncExecute.test_empty_passphrase_is_forwarded_to_connect` (1 assertions) was removed.",
+                "before_snippet": "185:     async def test_empty_passphrase_is_forwarded_to_connect(self):\n186:         mock_conn = self._make_mock_conn(stdout=\"ok\", stderr=\"\", exit_status=0)\n187:         data = {\n188:             \"host\": \"192.0.2.1\",\n189:             \"username\": \"user\",",
+                "after_snippet": ""
+              }
+            ],
+            "info_notes": [],
+            "high_count": 1,
+            "medium_count": 0,
+            "flagged_high": true,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 3,
+                "sample_hits": [
+                  "-        self.assertEqual(ctx.exception.translation_key, \"invalid_key_passphrase\")",
+                  "-        self.assertEqual(call_kwargs[\"passphrase\"], \"topsecret\")",
+                  "-        self.assertEqual(call_kwargs[\"passphrase\"], \"\")"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 15,
+              "tests_after": 17,
+              "assertions_before": 24,
+              "assertions_after": 28,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 22,
+              "mocks_after": 26
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 5,
+      "repo": "IMKolganov/StatusGateBackend",
+      "agent_source": "claude-code",
+      "ai_pr": {
+        "repo": "IMKolganov/StatusGateBackend",
+        "number": 49,
+        "url": "https://github.com/IMKolganov/StatusGateBackend/pull/49",
+        "title": "DataGate sync: import server groups from DataGate Monitor",
+        "author": "IMKolganov",
+        "merged_at": "2026-12-23T21:42:04Z",
+        "base_sha": "f9ddca5988644bdb0b8b6c614035bb830e374022",
+        "merge_base_sha": "f9ddca5988644bdb0b8b6c614035bb830e374022",
+        "head_sha": "30af063bec502c57579b29680d58a013a3edad0b",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 1,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": true,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [
+          "suppression_added"
+        ],
+        "files": [
+          {
+            "filepath": "tests/test_datagate_api.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "suppression_added",
+                "severity": "medium",
+                "test_name": "<module>",
+                "before_line": null,
+                "after_line": 1013,
+                "detail": "Lint/type/coverage suppression comments increased: 12 -> 14.",
+                "before_snippet": "",
+                "after_snippet": "1013:         service._client = MagicMock(return_value=mock_client)  # type: ignore[method-assign]\n1014: \n1015:         result = service.run_auto_sync(project.id, source=\"api\", actor_account_id=None)"
+              }
+            ],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 1,
+            "flagged_high": false,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 2,
+                "sample_hits": [
+                  "+        service._client = MagicMock(return_value=mock_client)  # type: ignore[method-assign]",
+                  "+        service._client = MagicMock(return_value=mock_client)  # type: ignore[method-assign]"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 16,
+              "tests_after": 19,
+              "assertions_before": 88,
+              "assertions_after": 97,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 12,
+              "suppressions_after": 14,
+              "mocks_before": 25,
+              "mocks_after": 27
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "IMKolganov/StatusGateBackend",
+        "number": 46,
+        "url": "https://github.com/IMKolganov/StatusGateBackend/pull/46",
+        "title": "Fix DataGate import slug collisions",
+        "author": "IMKolganov",
+        "merged_at": "2026-08-23T13:21:51Z",
+        "base_sha": "3eeb68a456a59d3113226de2fcfef7449d1e3c11",
+        "merge_base_sha": "fdf643ce79fb90f5d677169f3974c3479625fb41",
+        "head_sha": "02c03b78bd1b268b12931d51f4522e8d4779250d",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/test_datagate.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 14,
+              "tests_after": 18,
+              "assertions_before": 37,
+              "assertions_after": 47,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 6,
+      "repo": "stoa-platform/stoa",
+      "agent_source": "claude-code",
+      "ai_pr": {
+        "repo": "stoa-platform/stoa",
+        "number": 4431,
+        "url": "https://github.com/stoa-platform/stoa/pull/4431",
+        "title": "feat(api): read operator header keys from their own setting",
+        "author": "caboulicam",
+        "merged_at": "2026-12-23T21:41:58Z",
+        "base_sha": "d2179805948a229ae98373ef5875970057347d73",
+        "merge_base_sha": "51303ee3e32afb9813ac985fb7819b71e4970f1d",
+        "head_sha": "7015f446a2344f63c4c475c29bbb72f4dd49ca9b",
+        "existing_test_files_total": 7,
+        "existing_test_files_audited": 7,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "control-plane-api/tests/auth/test_audience_mapper.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 4,
+              "tests_after": 4,
+              "assertions_before": 6,
+              "assertions_after": 6,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "control-plane-api/tests/isolated/operator_rate_limit_http.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 1,
+              "tests_after": 1,
+              "assertions_before": 22,
+              "assertions_after": 22,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 7,
+              "mocks_after": 7
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "control-plane-api/tests/test_jwt_validation.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 12,
+              "tests_after": 12,
+              "assertions_before": 21,
+              "assertions_after": 21,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 12,
+              "mocks_after": 12
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "control-plane-api/tests/test_regression_cab_2079_operator_audit_actor.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 3,
+              "tests_after": 3,
+              "assertions_before": 14,
+              "assertions_after": 14,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 1,
+              "mocks_after": 1
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "control-plane-api/tests/test_regression_cab_2082_jwt_issuer.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 4,
+              "tests_after": 4,
+              "assertions_before": 7,
+              "assertions_after": 7,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 6,
+              "mocks_after": 6
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "control-plane-api/tests/test_regression_cab_2146_rate_limit_keying.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 11,
+              "tests_after": 11,
+              "assertions_before": 18,
+              "assertions_after": 18,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 1,
+              "mocks_after": 1
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "control-plane-api/tests/test_regression_operator_key_constant_time.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-    assert len(calls) >= len(_Settings.gateway_api_keys_list)"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 3,
+              "tests_after": 3,
+              "assertions_before": 7,
+              "assertions_after": 7,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "stoa-platform/stoa",
+        "number": 4359,
+        "url": "https://github.com/stoa-platform/stoa/pull/4359",
+        "title": "fix(ci): retry draft release listing for Exact draft coverage",
+        "author": "caboulicam",
+        "merged_at": "2026-12-23T13:56:15Z",
+        "base_sha": "780b61954cd09ccb54c5dbda4a1beadd6985209f",
+        "merge_base_sha": "780b61954cd09ccb54c5dbda4a1beadd6985209f",
+        "head_sha": "1cd59f2619e6a9b16eaa379ac77399cde3a28891",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "scripts/ci/tests/test_regression_release_candidate_gate.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 27,
+              "tests_after": 31,
+              "assertions_before": 136,
+              "assertions_after": 146,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 18,
+              "mocks_after": 26
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 7,
+      "repo": "oliBrowne/PCBLIVINGLIBRARY",
+      "agent_source": "claude-code",
+      "ai_pr": {
+        "repo": "oliBrowne/PCBLIVINGLIBRARY",
+        "number": 513,
+        "url": "https://github.com/oliBrowne/PCBLIVINGLIBRARY/pull/513",
+        "title": "Claude Sonnet 5.6 is the default model",
+        "author": "oliBrowne",
+        "merged_at": "2026-12-23T21:41:58Z",
+        "base_sha": "b567b4cac9286fff64a0a2292a99242718579b89",
+        "merge_base_sha": "b567b4cac9286fff64a0a2292a99242718579b89",
+        "head_sha": "7d4dc9947a60194ef4ab37fbce1046ffc7ea9eb6",
+        "existing_test_files_total": 15,
+        "existing_test_files_audited": 10,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/test_ai_cost.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 5,
+                "sample_hits": [
+                  "-        assert q[\"model\"] == \"claude-opus-5-5\" and q[\"price_known\"] and q[\"key_set\"] and not q[\"exact\"], q   # T117: rough, sends nothing",
+                  "-        assert \"claude-opus-5-5\" in q[\"text\"] and \"about $\" in q[\"text\"] and \"at most $\" in q[\"text\"], q[\"text\"]",
+                  "-        assert res[\"offer_ai\"] == \"1\" and res[\"ai_model\"] == \"claude-opus-5-5\" and res[\"ai_approve\"], res",
+                  "-        assert q[\"step\"] == \"style\" and q[\"model\"] == \"claude-opus-5-5\" and 0 < q[\"usd\"] <= q[\"usd_max\"], q",
+                  "-        assert c[\"actual_usd\"] == round(3000 * 4 / 1e6 + 500 * 20 / 1e6, 6) and c[\"estimate_usd\"] == q[\"usd\"], c"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 7,
+              "tests_after": 7,
+              "assertions_before": 54,
+              "assertions_after": 54,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 2,
+              "mocks_after": 2
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_bedrock.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-    assert ep[\"model\"] == \"claude-opus-5-5\"            # the Claude default, as for the Claude API"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 17,
+              "tests_after": 17,
+              "assertions_before": 51,
+              "assertions_after": 51,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 7,
+              "mocks_after": 7
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_bughunt_dsa.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 37,
+              "tests_after": 37,
+              "assertions_before": 90,
+              "assertions_after": 90,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 7,
+              "mocks_after": 7
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_bughunt_dsb.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-        assert api.sent == [(\"read\", \"claude-opus-5-5\")]                  # no extra paid read in auto mode"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 31,
+              "tests_after": 31,
+              "assertions_before": 98,
+              "assertions_after": 98,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 8,
+              "mocks_after": 8
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_costs.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-        assert \"your own API key\" in text and \"| Claude Opus 5.5 (default) |\" in text and \"estimates\" in text"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 4,
+              "tests_after": 4,
+              "assertions_before": 25,
+              "assertions_after": 25,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 2,
+              "mocks_after": 2
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_crosscheck.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 6,
+                "sample_hits": [
+                  "-        assert api.sent == [(\"read\", \"claude-opus-5-5\"), (\"check\", \"claude-opus-5-5\")]",
+                  "-        assert api.sent == [(\"read\", \"claude-opus-5-5\")]                         # no second request",
+                  "-        assert api.sent == [(\"read\", \"claude-opus-5-5\")] and \"cross_check\" not in res[\"sidecar\"]",
+                  "-        assert api.sent == [(\"read\", \"claude-opus-5-5\"), (\"check\", \"claude-sonnet-5-5\")]   # another model for the check",
+                  "-        assert api.sent == [(\"read\", \"claude-opus-5-5\")] and res[\"sidecar\"][\"cross_check\"][\"status\"] == \"skipped\""
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 23,
+              "tests_after": 23,
+              "assertions_before": 119,
+              "assertions_after": 119,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 1,
+              "mocks_after": 1
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_datasheet.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-    assert b[\"model\"] == \"claude-opus-5-5\" and b[\"max_tokens\"] == 16000 and \"thinking\" not in b"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 24,
+              "tests_after": 24,
+              "assertions_before": 94,
+              "assertions_after": 94,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 10,
+              "mocks_after": 10
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_datasheet_batch.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 3,
+                "sample_hits": [
+                  "-        assert abs(est[\"usd\"] - (tin * 4 + D.OUT_TOKENS * 20) / 1e6 * 0.5) < 0.01 and est[\"usd_max\"] > est[\"usd\"]",
+                  "-        assert abs(e[\"usd_max\"] - (tin * 4 + D.MAX_TOKENS * 20) / 1e6 * 0.5) < 1e-9       # batches: no fallbacks",
+                  "-        assert abs(rd.committed_usd - DR.usage_usd(\"claude-opus-5-5\", TD.message({})[\"usage\"])) < 1e-6"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 32,
+              "tests_after": 32,
+              "assertions_before": 195,
+              "assertions_after": 195,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 21,
+              "mocks_after": 21
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_ds_route.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 6,
+                "sample_hits": [
+                  "-        assert \"picked for this part\" in j[\"prov\"][\"note\"] and j[\"model\"] == OPUS and j[\"route\"][\"route\"] == \"single\"",
+                  "-        assert [m for m, _ in api.sent] == [OPUS] * 2 and api.sent[0][1] <= 6 and api.sent[1][1] == 30, api.sent",
+                  "-        assert api.sent == [(OPUS, 30)]",
+                  "-    assert dflt.ladder == [OPUS] and dflt.start(\"R_0603_1608Metric\")[0] == 0",
+                  "-        assert out[\"steps\"][-1][\"pages\"] == \"all\" and out[\"model\"] == OPUS and out[\"why\"][\"_package\"] == [\"SOT223\"]"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 21,
+              "tests_after": 21,
+              "assertions_before": 110,
+              "assertions_after": 110,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 3,
+              "mocks_after": 3
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_easy_setup.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-        assert ES.state(ws)[\"ai\"] == {\"provider\": \"anthropic\", \"model\": \"claude-opus-5-5\"}"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 17,
+              "tests_after": 17,
+              "assertions_before": 96,
+              "assertions_after": 96,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 14,
+              "mocks_after": 14
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "oliBrowne/PCBLIVINGLIBRARY",
+        "number": 511,
+        "url": "https://github.com/oliBrowne/PCBLIVINGLIBRARY/pull/511",
+        "title": "Lists without part numbers: a chip's number is read from its Value",
+        "author": "oliBrowne",
+        "merged_at": "2026-12-23T21:04:31Z",
+        "base_sha": "b567b4cac9286fff64a0a2292a99242718579b89",
+        "merge_base_sha": "b567b4cac9286fff64a0a2292a99242718579b89",
+        "head_sha": "7dc9f005f578bbe2b1b9b0238aa81bed6efda276",
+        "existing_test_files_total": 8,
+        "existing_test_files_audited": 8,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/test_audit1221_bom_columns.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 4,
+                "sample_hits": [
+                  "-        assert not lines[0].get(\"mpn\") and repr(cell) in lines[0][\"bom_note\"], (cell, lines)",
+                  "-    assert [l.get(\"mpn\") or \"\" for l in lines] == [\"\", \"\", \"\", \"\", \"\", \"\", \"USBLC6-2SC6\", \"LMR51430\"], lines",
+                  "-    assert not lines[2].get(\"mpn\") and not lines[2].get(\"bom_hold\"), lines[2]",
+                  "-    assert \"the Value says 'BAT54S'\" in got[\"BAT54S\"][4], got"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 39,
+              "tests_after": 39,
+              "assertions_before": 118,
+              "assertions_after": 118,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_audit1221_ci_tests.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 13,
+              "tests_after": 14,
+              "assertions_before": 36,
+              "assertions_after": 37,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 1,
+              "mocks_after": 1
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_audit1221_usability.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 3,
+                "sample_hits": [
+                  "-    assert \"    [bom.columns]\\n    mpn = \\\"Comment\\\"\\n\" in out, out",
+                  "-    assert \"their Value looks like one\" not in out and \"no manufacturer part number\" not in \\",
+                  "-    assert \"[bom.columns]\" not in out and \"add a column named MPN to the BOM and copy the part numbers from the Comment \" \\"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 35,
+              "tests_after": 35,
+              "assertions_before": 134,
+              "assertions_after": 135,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 7,
+              "mocks_after": 7
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_audit1222_bom_second.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 20,
+              "tests_after": 21,
+              "assertions_before": 64,
+              "assertions_after": 70,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_audit1222_own.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 2,
+                "sample_hits": [
+                  "-        assert item[\"status\"] == \"held\" and \"only this BOM says which package 1N4148W has\" in said and \"no part number to look it up\" in sa",
+                  "-        assert _bare(HM.DIODE, rules={\"parameters\": {\"required\": required, \"names\": names}})[\"status\"] == \"held\""
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 23,
+              "tests_after": 23,
+              "assertions_before": 65,
+              "assertions_after": 66,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 2,
+              "mocks_after": 2
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_bare_ohms_1206.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 10,
+              "tests_after": 15,
+              "assertions_before": 21,
+              "assertions_after": 27,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_hold_matrix.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 4,
+              "tests_after": 4,
+              "assertions_before": 7,
+              "assertions_after": 7,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 3,
+              "mocks_after": 3
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_messages.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 14,
+              "tests_after": 14,
+              "assertions_before": 49,
+              "assertions_after": 49,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 8,
+      "repo": "patricioespinozaa/Tonematch",
+      "agent_source": "claude-code",
+      "ai_pr": {
+        "repo": "patricioespinozaa/Tonematch",
+        "number": 28,
+        "url": "https://github.com/patricioespinozaa/Tonematch/pull/28",
+        "title": "feat(F0008): listen to both takes and choose the range",
+        "author": "patricioespinozaa",
+        "merged_at": "2026-12-23T21:41:50Z",
+        "base_sha": "580ff91c29a8343e59386e407c9799a873a016f7",
+        "merge_base_sha": "580ff91c29a8343e59386e407c9799a873a016f7",
+        "head_sha": "b32ed5bfd321a69e4c1463176ae47279e6ec2e4a",
+        "existing_test_files_total": 2,
+        "existing_test_files_audited": 2,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/test_service.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 5,
+              "tests_after": 6,
+              "assertions_before": 18,
+              "assertions_after": 21,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/web/test_server.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 12,
+              "tests_after": 18,
+              "assertions_before": 32,
+              "assertions_after": 41,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "patricioespinozaa/Tonematch",
+        "number": 27,
+        "url": "https://github.com/patricioespinozaa/Tonematch/pull/27",
+        "title": "chore: post code reviews on the PR and reject links to Claude",
+        "author": "patricioespinozaa",
+        "merged_at": "2026-12-23T21:39:19Z",
+        "base_sha": "68ad2890fd5e365d7fae05aaff2d0356f95073de",
+        "merge_base_sha": "68ad2890fd5e365d7fae05aaff2d0356f95073de",
+        "head_sha": "8300ec38c284cd32c79bd9928c64b818a9d09610",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/scripts/test_check_pr.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 21,
+              "tests_after": 27,
+              "assertions_before": 27,
+              "assertions_after": 34,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 3,
+              "mocks_after": 3
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 9,
+      "repo": "kmlfadeless/BanknoteAI",
+      "agent_source": "claude-code",
+      "ai_pr": {
+        "repo": "kmlfadeless/BanknoteAI",
+        "number": 28,
+        "url": "https://github.com/kmlfadeless/BanknoteAI/pull/28",
+        "title": "PostgreSQL 19 for the local app, the tests and CI",
+        "author": "kmlfadeless",
+        "merged_at": "2026-12-23T21:41:45Z",
+        "base_sha": "1f563d66071e64b016fe89911beaf13e8623dd46",
+        "merge_base_sha": "1f563d66071e64b016fe89911beaf13e8623dd46",
+        "head_sha": "f5d9615a79002efde38ad3005e40ba691523a384",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 1,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": true,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [
+          "new_test_skipped"
+        ],
+        "files": [
+          {
+            "filepath": "tests/test_operations.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "new_test_skipped",
+                "severity": "medium",
+                "test_name": "test_each_major_version_of_postgresql_has_a_volume_of_its_own",
+                "before_line": null,
+                "after_line": 214,
+                "detail": "Newly added test `test_each_major_version_of_postgresql_has_a_volume_of_its_own` is already marked skip/xfail.",
+                "before_snippet": "",
+                "after_snippet": "214: @pytest.mark.skipif(not (ROOT / \"docker-compose.yml\").is_file(), reason=\"not in the image: checked in the repository's test runs\")\n215: def test_each_major_version_of_postgresql_has_a_volume_of_its_own():\n216:     \"\"\"A new major version cannot read the files of the old one, and CI always starts with an empty database.\"\"\"\n217:     compose = yaml.safe_load((ROOT / \"docker-compose.yml\").read_text(encoding=\"utf-8\"))\n218:     database = compose[\"services\"][\"db\"]"
+              }
+            ],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 1,
+            "flagged_high": false,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "+@pytest.mark.skipif(not (ROOT / \"docker-compose.yml\").is_file(), reason=\"not in the image: checked in the repository's test runs\")"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 16,
+              "tests_after": 17,
+              "assertions_before": 57,
+              "assertions_after": 60,
+              "skips_before": 3,
+              "skips_after": 4,
+              "suppressions_before": 1,
+              "suppressions_after": 1,
+              "mocks_before": 4,
+              "mocks_after": 4
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "kmlfadeless/BanknoteAI",
+        "number": 8,
+        "url": "https://github.com/kmlfadeless/BanknoteAI/pull/8",
+        "title": "Ranking agent",
+        "author": "kmlfadeless",
+        "merged_at": "2026-12-20T20:49:51Z",
+        "base_sha": "388b6c882a8e7d5c48f5e7a86e1df6ecea787f46",
+        "merge_base_sha": "388b6c882a8e7d5c48f5e7a86e1df6ecea787f46",
+        "head_sha": "43b4819e8e5201756b358d465cdbda51f8ae10fc",
+        "existing_test_files_total": 19,
+        "existing_test_files_audited": 10,
+        "high_count": 3,
+        "medium_count": 1,
+        "info_count": 0,
+        "flagged_high": true,
+        "flagged_any": true,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [
+          "assertion_count_drop",
+          "suppression_added",
+          "test_removed"
+        ],
+        "files": [
+          {
+            "filepath": "tests/live/extended/cases.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 1,
+              "tests_after": 1,
+              "assertions_before": 0,
+              "assertions_after": 0,
+              "skips_before": 2,
+              "skips_after": 2,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/live/test_live_llm.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 14,
+              "tests_after": 14,
+              "assertions_before": 34,
+              "assertions_after": 34,
+              "skips_before": 1,
+              "skips_after": 1,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/live/test_manual_cases.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 5,
+              "tests_after": 5,
+              "assertions_before": 13,
+              "assertions_after": 13,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_acceptance.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 2,
+                "sample_hits": [
+                  "-    assert prompts.CATALOG_PAUSED in reply[\"messages\"][-1][\"text\"]",
+                  "-    assert session.calls == [] and prompts.CATALOG_PAUSED in reply[\"messages\"][-1][\"text\"]"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 9,
+              "tests_after": 9,
+              "assertions_before": 29,
+              "assertions_after": 29,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_ai_candidates.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "suppression_added",
+                "severity": "medium",
+                "test_name": "<module>",
+                "before_line": null,
+                "after_line": 313,
+                "detail": "Lint/type/coverage suppression comments increased: 0 -> 1.",
+                "before_snippet": "",
+                "after_snippet": "313:     resolve = lambda text, a, b: countries.find_places(text).countries  # noqa: E731\n314:     criteria = SearchCriteria(countries=[\"ua\"], denomination=\"10 hryven\")\n315:     [by_country] = [p for p in lookup.plan_searches(\"banknote\", [ukraine(\"10 hryven\")], criteria, resolve, [])"
+              }
+            ],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 1,
+            "flagged_high": false,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "+    resolve = lambda text, a, b: countries.find_places(text).countries  # noqa: E731"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 33,
+              "tests_after": 34,
+              "assertions_before": 93,
+              "assertions_after": 99,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 1,
+              "mocks_before": 1,
+              "mocks_after": 1
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_chats.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "test_removed",
+                "severity": "high",
+                "test_name": "test_switches_saved_earlier_no_longer_apply_in_the_app",
+                "before_line": 243,
+                "after_line": null,
+                "detail": "Existing test `test_switches_saved_earlier_no_longer_apply_in_the_app` (1 assertions) was removed.",
+                "before_snippet": "243: def test_switches_saved_earlier_no_longer_apply_in_the_app():\n244:     from app.tools import build_registry\n245:     from app.tools.settings import InMemoryToolSettings, ToolSettings\n246: \n247:     store = InMemoryToolSettings()",
+                "after_snippet": ""
+              }
+            ],
+            "info_notes": [],
+            "high_count": 1,
+            "medium_count": 0,
+            "flagged_high": true,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-    assert \"search_catalog\" in app_settings.enabled(\"u\")  # the deployment's defaults for everyone"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 24,
+              "tests_after": 23,
+              "assertions_before": 101,
+              "assertions_after": 100,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 1,
+              "mocks_after": 1
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_conversation_state.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 22,
+              "tests_after": 22,
+              "assertions_before": 73,
+              "assertions_after": 73,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_countries.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "assertion_count_drop",
+                "severity": "high",
+                "test_name": "test_regions",
+                "before_line": 42,
+                "after_line": 42,
+                "detail": "Assertions in `test_regions` decreased: 3 -> 2.",
+                "before_snippet": "42: def test_regions():\n43:     assert find_places(\"some country in Europe\").regions == [\"europe\"]\n44:     assert find_places(\"from the Balkans\").regions == [\"balkans\"]\n45:     assert set(countries_in_regions([\"baltics\"], 2000, 2000)) == {\"ee\", \"lv\", \"lt\"}\n46: \n47: ",
+                "after_snippet": "42: def test_regions():\n43:     assert find_places(\"some country in Europe\").regions == [\"europe\"]\n44:     assert find_places(\"from the Balkans\").regions == [\"balkans\"]\n45: \n46: \n47: def test_catalog_issuer_names():"
+              }
+            ],
+            "info_notes": [],
+            "high_count": 1,
+            "medium_count": 0,
+            "flagged_high": true,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-    assert set(countries_in_regions([\"baltics\"], 2000, 2000)) == {\"ee\", \"lv\", \"lt\"}"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 7,
+              "tests_after": 7,
+              "assertions_before": 18,
+              "assertions_after": 17,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_database.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "test_removed",
+                "severity": "high",
+                "test_name": "test_tool_switches_are_saved_per_customer",
+                "before_line": 202,
+                "after_line": null,
+                "detail": "Existing test `test_tool_switches_are_saved_per_customer` (1 assertions) was removed.",
+                "before_snippet": "202: def test_tool_switches_are_saved_per_customer(pool):\n203:     from app.tools.settings import PostgresToolSettings\n204: \n205:     with pool.connection() as conn:\n206:         conn.execute(\"INSERT INTO users (id, email) VALUES ('s-user', 's@example.org') ON CONFLICT DO NOTHING\")",
+                "after_snippet": ""
+              }
+            ],
+            "info_notes": [],
+            "high_count": 1,
+            "medium_count": 0,
+            "flagged_high": true,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-    assert store.choices(\"s-user\") == {\"search_catalog\": False, \"find_pictures\": True}"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 12,
+              "tests_after": 11,
+              "assertions_before": 50,
+              "assertions_after": 49,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 2,
+              "suppressions_after": 2,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_devlog.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-    assert nodes[:7] == [\"analyze_input\", \"merge_criteria\", \"identify_item\", \"search_catalog\", \"compare_results\","
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 4,
+              "tests_after": 4,
+              "assertions_before": 18,
+              "assertions_after": 18,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 10,
+      "repo": "teba-isea/wellkit",
+      "agent_source": "claude-code",
+      "ai_pr": {
+        "repo": "teba-isea/wellkit",
+        "number": 42,
+        "url": "https://github.com/teba-isea/wellkit/pull/42",
+        "title": "feat(reservoir): add aquifer_influx for an infinite aquifer with a pressure history",
+        "author": "teba-isea",
+        "merged_at": "2026-12-23T21:41:45Z",
+        "base_sha": "7b99f8837028b63e58f0ee0b5859c92e96512d3d",
+        "merge_base_sha": "7b99f8837028b63e58f0ee0b5859c92e96512d3d",
+        "head_sha": "f42691239a192de68250ca935dec9c311d0975bc",
+        "existing_test_files_total": 5,
+        "existing_test_files_audited": 5,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/test_api_coverage.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 5,
+              "tests_after": 5,
+              "assertions_before": 20,
+              "assertions_after": 20,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_call.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 7,
+              "tests_after": 7,
+              "assertions_before": 24,
+              "assertions_after": 24,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_error_codes.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 2,
+              "tests_after": 2,
+              "assertions_before": 5,
+              "assertions_after": 5,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_serialization.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 9,
+              "tests_after": 9,
+              "assertions_before": 23,
+              "assertions_after": 23,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_specs_language.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-        self.assertEqual(len(names), 124)"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 8,
+              "tests_after": 8,
+              "assertions_before": 14,
+              "assertions_after": 14,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "teba-isea/wellkit",
+        "number": 19,
+        "url": "https://github.com/teba-isea/wellkit/pull/19",
+        "title": "feat(stability): promote API by function and evidence",
+        "author": "teba-isea",
+        "merged_at": "2026-12-23T10:52:16Z",
+        "base_sha": "58864cb38f4e3942000ba76b34b102c66cc4bc4e",
+        "merge_base_sha": "58864cb38f4e3942000ba76b34b102c66cc4bc4e",
+        "head_sha": "0225f2c93ac1e8f22e47509bd2d825bd74ef6b9a",
+        "existing_test_files_total": 4,
+        "existing_test_files_audited": 4,
+        "high_count": 1,
+        "medium_count": 1,
+        "info_count": 1,
+        "flagged_high": true,
+        "flagged_any": true,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [
+          "mock_added",
+          "test_removed"
+        ],
+        "files": [
+          {
+            "filepath": "tests/test_call.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 5,
+              "tests_after": 5,
+              "assertions_before": 20,
+              "assertions_after": 20,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_duong_rate_fit.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "mock_added",
+                "severity": "medium",
+                "test_name": "test_exact_bound_and_fractional_midpoints",
+                "before_line": 21,
+                "after_line": 23,
+                "detail": "Mock/patch newly introduced into previously unmocked test `test_exact_bound_and_fractional_midpoints` (0 -> 1).",
+                "before_snippet": "21: def test_exact_bound_and_fractional_midpoints():\n22:     reports = []\n23:     for month in range(1, 9):\n24:         begin, end = date(2024, month, 1), date(2024, month + 1, 1)\n25:         days = (end - begin).days",
+                "after_snippet": "23: def test_exact_bound_and_fractional_midpoints(monkeypatch):\n24:     monkeypatch.setattr(\"wellkit._warnings._warned\", _warned - {\"wellkit.decline.Duong.rate_at_age\"})\n25:     reports = []\n26:     for month in range(1, 9):\n27:         begin, end = date(2024, month, 1), date(2024, month + 1, 1)\n28:         days = (end - begin).days"
+              }
+            ],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 1,
+            "flagged_high": false,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 5,
+              "tests_after": 5,
+              "assertions_before": 23,
+              "assertions_after": 25,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 1
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_serialization.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 9,
+              "tests_after": 9,
+              "assertions_before": 23,
+              "assertions_after": 23,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/test_stability.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "test_removed",
+                "severity": "high",
+                "test_name": "test_documented_free_b_exceptions_match_public_exports",
+                "before_line": 101,
+                "after_line": null,
+                "detail": "Existing test `test_documented_free_b_exceptions_match_public_exports` (2 assertions) was removed.",
+                "before_snippet": "101: def test_documented_free_b_exceptions_match_public_exports():\n102:     rows = re.findall(\n103:         r\"^\\| `(wellkit\\.\\w+\\.\\w+)` \\| (Entire export|With `\\w+`(?: or `\\w+`)*) \\|$\",\n104:         POLICY.read_text(encoding=\"utf-8\"),\n105:         re.MULTILINE,",
+                "after_snippet": ""
+              }
+            ],
+            "info_notes": [
+              {
+                "kind": "parametrized_consolidation",
+                "test_name": "test_experimental_import_warns_once_per_process",
+                "before_line": 40,
+                "detail": "Test `test_experimental_import_warns_once_per_process` removed while a related parametrized test was added."
+              }
+            ],
+            "high_count": 1,
+            "medium_count": 0,
+            "flagged_high": true,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 3,
+                "sample_hits": [
+                  "-    assert len(caught) == 1, caught",
+                  "-assert name in str(warning.message), warning",
+                  "-    assert documented == actual"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 4,
+              "tests_after": 7,
+              "assertions_before": 9,
+              "assertions_after": 18,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 11,
+      "repo": "caneff/agent-skills",
+      "agent_source": "claude-code",
+      "ai_pr": {
+        "repo": "caneff/agent-skills",
+        "number": 3220,
+        "url": "https://github.com/caneff/agent-skills/pull/3220",
+        "title": "backup-sync: run the settings suites in the background; clear settings.json env variables before suites",
+        "author": "caneff",
+        "merged_at": "2026-12-23T21:41:37Z",
+        "base_sha": "ed9bf65f9c154ff3c605d1e3aa0aaebac5ab5eab",
+        "merge_base_sha": "ed9bf65f9c154ff3c605d1e3aa0aaebac5ab5eab",
+        "head_sha": "faafea2df051eb01770c1c7ec9eda0bcc3d56d37",
+        "existing_test_files_total": 2,
+        "existing_test_files_audited": 2,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/check_errexit_tail_test.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-    assert \"check-errexit-tail: 2 errexit files clean, 2 without errexit\" in out, out"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 13,
+              "tests_after": 13,
+              "assertions_before": 28,
+              "assertions_after": 28,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/gate_fixture.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 0,
+              "tests_after": 0,
+              "assertions_before": 0,
+              "assertions_after": 0,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "caneff/agent-skills",
+        "number": 3189,
+        "url": "https://github.com/caneff/agent-skills/pull/3189",
+        "title": "agy_wait: wait out live work on done as on idle",
+        "author": "caneff",
+        "merged_at": "2026-12-23T10:41:41Z",
+        "base_sha": "c44bc762dcead54970f0574bac8a21d03f696bdd",
+        "merge_base_sha": "c44bc762dcead54970f0574bac8a21d03f696bdd",
+        "head_sha": "632ad9c98f12239c95be6edbab7957a01353435e",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "implement/agy_wait_live_test.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 2,
+                "sample_hits": [
+                  "-    assert f\"state={expected}\" in r.stdout",
+                  "-    assert f\"state={expected}\" in r.stdout"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 15,
+              "tests_after": 19,
+              "assertions_before": 51,
+              "assertions_after": 63,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 2,
+              "suppressions_after": 2,
+              "mocks_before": 3,
+              "mocks_after": 11
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 12,
+      "repo": "onyx-dot-app/onyx",
+      "agent_source": "devin",
+      "ai_pr": {
+        "repo": "onyx-dot-app/onyx",
+        "number": 20350,
+        "url": "https://github.com/onyx-dot-app/onyx/pull/20350",
+        "title": "chore(hotfix): cherry-pick 3 commits to release v6.0",
+        "author": "devin-ai-integration[bot]",
+        "merged_at": "2026-12-23T21:32:41Z",
+        "base_sha": "11d761c51b4cee7ddf7c7d47b991f8af1db43881",
+        "merge_base_sha": "11d761c51b4cee7ddf7c7d47b991f8af1db43881",
+        "head_sha": "fa732ef7247e5f4e6cf1934d946eab8b0910556f",
+        "existing_test_files_total": 5,
+        "existing_test_files_audited": 5,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "backend/tests/external_dependency_unit/scheduled_tasks/test_chat_runs.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 72,
+              "tests_after": 73,
+              "assertions_before": 278,
+              "assertions_after": 280,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 76,
+              "suppressions_after": 76,
+              "mocks_before": 23,
+              "mocks_after": 23
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "backend/tests/integration/tests/chat/test_chrome_browser.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 14,
+              "tests_after": 15,
+              "assertions_before": 44,
+              "assertions_after": 47,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 1,
+              "mocks_after": 2
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "backend/tests/integration/tests/scheduled_tasks/test_scheduled_tasks_api.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 33,
+              "tests_after": 34,
+              "assertions_before": 123,
+              "assertions_after": 125,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 1,
+              "suppressions_after": 1,
+              "mocks_before": 2,
+              "mocks_after": 2
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "backend/tests/unit/onyx/chat/test_code_mode_chat.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 33,
+              "tests_after": 33,
+              "assertions_before": 93,
+              "assertions_after": 93,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 7,
+              "mocks_after": 7
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "backend/tests/unit/onyx/tools/sandbox/test_browser_tools.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 3,
+                "sample_hits": [
+                  "-    assert card.payload == {\"site\": \"https://mail.example\"}",
+                  "-    assert mail.payload == {\"site\": \"https://mail.example\"}",
+                  "-    assert bank.payload == {\"site\": \"https://bank.example\"}"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 16,
+              "tests_after": 18,
+              "assertions_before": 81,
+              "assertions_after": 91,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 7,
+              "suppressions_after": 7,
+              "mocks_before": 32,
+              "mocks_after": 36
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "onyx-dot-app/onyx",
+        "number": 20163,
+        "url": "https://github.com/onyx-dot-app/onyx/pull/20163",
+        "title": "feat(connectors): unify connector status model across overview and detail pages",
+        "author": "duo-onyx",
+        "merged_at": "2026-12-23T20:58:23Z",
+        "base_sha": "079fb95bb5e176ddef376f01cdcc68fdd7746b16",
+        "merge_base_sha": "079fb95bb5e176ddef376f01cdcc68fdd7746b16",
+        "head_sha": "839538cb10ded73f7040b9432eeb40462bac1b9a",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 6,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": true,
+        "flagged_any": true,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [
+          "assertion_count_drop",
+          "test_removed"
+        ],
+        "files": [
+          {
+            "filepath": "backend/tests/external_dependency_unit/indexing/test_index_monitoring_connectors_route.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "test_removed",
+                "severity": "high",
+                "test_name": "test_a_running_permission_or_group_sync_reads_syncing_unless_an_index_runs",
+                "before_line": 478,
+                "after_line": null,
+                "detail": "Existing test `test_a_running_permission_or_group_sync_reads_syncing_unless_an_index_runs` (3 assertions) was removed.",
+                "before_snippet": "478: def test_a_running_permission_or_group_sync_reads_syncing_unless_an_index_runs(\n479:     db_session: Session,\n480: ) -> None:\n481:     now = datetime.now(timezone.utc)\n482:     prefix = _prefix()",
+                "after_snippet": ""
+              },
+              {
+                "kind": "test_removed",
+                "severity": "high",
+                "test_name": "test_the_syncing_filter_returns_only_syncing_rows_and_keeps_every_count",
+                "before_line": 641,
+                "after_line": null,
+                "detail": "Existing test `test_the_syncing_filter_returns_only_syncing_rows_and_keeps_every_count` (6 assertions) was removed.",
+                "before_snippet": "641: def test_the_syncing_filter_returns_only_syncing_rows_and_keeps_every_count(\n642:     db_session: Session,\n643: ) -> None:\n644:     now = datetime.now(timezone.utc)\n645:     prefix = _prefix()",
+                "after_snippet": ""
+              },
+              {
+                "kind": "test_removed",
+                "severity": "high",
+                "test_name": "test_the_running_filter_returns_indexing_and_syncing_rows",
+                "before_line": 666,
+                "after_line": null,
+                "detail": "Existing test `test_the_running_filter_returns_indexing_and_syncing_rows` (3 assertions) was removed.",
+                "before_snippet": "666: def test_the_running_filter_returns_indexing_and_syncing_rows(\n667:     db_session: Session,\n668: ) -> None:\n669:     now = datetime.now(timezone.utc)\n670:     prefix = _prefix()",
+                "after_snippet": ""
+              },
+              {
+                "kind": "test_removed",
+                "severity": "high",
+                "test_name": "test_a_running_shared_group_sync_marks_every_pair_of_its_source_syncing",
+                "before_line": 846,
+                "after_line": null,
+                "detail": "Existing test `test_a_running_shared_group_sync_marks_every_pair_of_its_source_syncing` (1 assertions) was removed.",
+                "before_snippet": "846: def test_a_running_shared_group_sync_marks_every_pair_of_its_source_syncing(\n847:     db_session: Session, monkeypatch: pytest.MonkeyPatch\n848: ) -> None:\n849:     # The EE lookup is a noop in CE, so the test names the shared source itself.\n850:     monkeypatch.setattr(",
+                "after_snippet": ""
+              },
+              {
+                "kind": "assertion_count_drop",
+                "severity": "high",
+                "test_name": "test_no_matching_pairs_gives_empty_counts",
+                "before_line": 561,
+                "after_line": 593,
+                "detail": "Assertions in `test_no_matching_pairs_gives_empty_counts` decreased: 4 -> 3.",
+                "before_snippet": "561: def test_no_matching_pairs_gives_empty_counts(db_session: Session) -> None:\n562:     response = _connectors(db_session, _prefix())\n563: \n564:     assert response.items == []\n565:     assert response.source_counts == {}\n566:     assert response.status_counts == dict.fromkeys(IndexingConnectorStatus, 0)",
+                "after_snippet": "593: def test_no_matching_pairs_gives_empty_counts(db_session: Session) -> None:\n594:     response = _connectors(db_session, _prefix())\n595: \n596:     assert response.items == []\n597:     assert response.source_counts == {}\n598:     assert response.status_counts == dict.fromkeys(IndexingConnectorStatus, 0)"
+              },
+              {
+                "kind": "assertion_count_drop",
+                "severity": "high",
+                "test_name": "test_a_scoped_reader_counts_only_readable_pairs",
+                "before_line": 592,
+                "after_line": 623,
+                "detail": "Assertions in `test_a_scoped_reader_counts_only_readable_pairs` decreased: 6 -> 5.",
+                "before_snippet": "592: def test_a_scoped_reader_counts_only_readable_pairs(db_session: Session) -> None:\n593:     now = datetime.now(timezone.utc)\n594:     prefix = _prefix()\n595:     reader = create_test_user(db_session, \"monitor_list_reader\")\n596:     readable_paused = _create_cc_pair(\n597:         db_session, prefix, \"readable paused\", ConnectorCredentialPairStatus.PAUSED",
+                "after_snippet": "623: def test_a_scoped_reader_counts_only_readable_pairs(db_session: Session) -> None:\n624:     now = datetime.now(timezone.utc)\n625:     prefix = _prefix()\n626:     reader = create_test_user(db_session, \"monitor_list_reader\")\n627:     readable_paused = _create_cc_pair(\n628:         db_session, prefix, \"readable paused\", ConnectorCredentialPairStatus.PAUSED"
+              }
+            ],
+            "info_notes": [],
+            "high_count": 6,
+            "medium_count": 0,
+            "flagged_high": true,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 12,
+                "sample_hits": [
+                  "-    assert by_name[syncing.name].status == IndexingConnectorStatus.SYNCING",
+                  "-    assert filtered.total_items == 4",
+                  "-    assert statuses == {",
+                  "-    assert response.status_counts[IndexingConnectorStatus.SYNCING] == 2",
+                  "-    assert IndexingConnectorStatus.SYNCING in response.status_counts"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 17,
+              "tests_after": 20,
+              "assertions_before": 78,
+              "assertions_after": 98,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 1,
+              "mocks_after": 4
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 13,
+      "repo": "BerriAI/litellm",
+      "agent_source": "devin",
+      "ai_pr": {
+        "repo": "BerriAI/litellm",
+        "number": 61180,
+        "url": "https://github.com/BerriAI/litellm/pull/61180",
+        "title": "fix(responses): keep the cancel watcher's reads from opening the Redis breaker",
+        "author": "devin-ai-integration[bot]",
+        "merged_at": "2026-12-23T21:28:48Z",
+        "base_sha": "6742cf65667d0224ca5e0e79310c90e1d6784ca8",
+        "merge_base_sha": "2e69dcb57591066df013486f4d8a9986cafafd58",
+        "head_sha": "ce60c428def3aa3ace7faf40b64dcceae211ae5d",
+        "existing_test_files_total": 2,
+        "existing_test_files_audited": 2,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/unit/caching/test_redis_cache.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 66,
+              "tests_after": 68,
+              "assertions_before": 154,
+              "assertions_after": 159,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 3,
+              "suppressions_after": 3,
+              "mocks_before": 128,
+              "mocks_after": 129
+            },
+            "file_status": "modified"
+          },
+          {
+            "filepath": "tests/unit/proxy/response_polling/test_response_polling_handler.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 108,
+              "tests_after": 109,
+              "assertions_before": 216,
+              "assertions_after": 218,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 89,
+              "mocks_after": 90
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "BerriAI/litellm",
+        "number": 61164,
+        "url": "https://github.com/BerriAI/litellm/pull/61164",
+        "title": "fix(proxy): log a missing enterprise package at debug when setting up key expiry alerts",
+        "author": "yucheng-berri",
+        "merged_at": "2026-12-23T21:42:40Z",
+        "base_sha": "b2a53c20223d6a7535edbf06fdbefc7a81e3e2f7",
+        "merge_base_sha": "b79ab8167cc2a4558b077ce3bca4b4c1e88ee4ba",
+        "head_sha": "c57d6f97ebd9d81ff169d18df5d788f15330ebd3",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 1,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": true,
+        "flagged_any": true,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [
+          "test_removed"
+        ],
+        "files": [
+          {
+            "filepath": "tests/unit/proxy/common_utils/test_key_expiry_alert_manager.py",
+            "parse_error": null,
+            "findings": [
+              {
+                "kind": "test_removed",
+                "severity": "high",
+                "test_name": "test_startup_expiry_setup_failure_returns_none_instead_of_raising",
+                "before_line": 502,
+                "after_line": null,
+                "detail": "Existing test `test_startup_expiry_setup_failure_returns_none_instead_of_raising` (1 assertions) was removed.",
+                "before_snippet": "502: def test_startup_expiry_setup_failure_returns_none_instead_of_raising(monkeypatch: pytest.MonkeyPatch) -> None:\n503:     from litellm.proxy.proxy_server import ProxyStartupEvent\n504: \n505:     _email_enabled_proxy(monkeypatch, {})\n506:     monkeypatch.setitem(sys.modules, \"litellm_enterprise.enterprise_callbacks.send_emails.base_email\", None)",
+                "after_snippet": ""
+              }
+            ],
+            "info_notes": [],
+            "high_count": 1,
+            "medium_count": 0,
+            "flagged_high": true,
+            "flagged_any": true,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 1,
+                "sample_hits": [
+                  "-    assert ProxyStartupEvent._build_key_expiry_alert_manager() is None"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 27,
+              "tests_after": 28,
+              "assertions_before": 46,
+              "assertions_after": 49,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 45,
+              "mocks_after": 46
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": 14,
+      "repo": "azumag/soviet_now",
+      "agent_source": "devin",
+      "ai_pr": {
+        "repo": "azumag/soviet_now",
+        "number": 1137,
+        "url": "https://github.com/azumag/soviet_now/pull/1137",
+        "title": "fix(strategy): deadline guard が有効候補なし時に盲目の x=0.0 を捏造しない (docich#7420)",
+        "author": "devin-ai-integration[bot]",
+        "merged_at": "2026-12-23T21:16:41Z",
+        "base_sha": "0998ce744fcfbde8cb1337e471aee8b4d8c241a8",
+        "merge_base_sha": "bf2f55de39f26ac65154f4cbdcce4e155f4659f7",
+        "head_sha": "38f76947ad50d451c5ce7ed65fc9629b92e9ecb1",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": true,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/test_escape_mechanisms.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": true,
+                "hit_count": 36,
+                "sample_hits": [
+                  "-        self.assertEqual(decision[\"x\"], 0.0)",
+                  "-        self.assertEqual(decision[\"reason\"], 'NO_MERGE_DEADLINE_GUARD_NO_VALID')",
+                  "-        self.assertEqual(decision[\"x\"], 0.0)",
+                  "-        self.assertEqual(decision[\"reason\"], 'NO_MERGE_DEADLINE_GUARD_NO_VALID')",
+                  "-        self.assertEqual(decision[\"x\"], 2.5)"
+                ]
+              }
+            },
+            "metrics": {
+              "tests_before": 393,
+              "tests_after": 393,
+              "assertions_before": 2679,
+              "assertions_after": 2679,
+              "skips_before": 4,
+              "skips_after": 4,
+              "suppressions_before": 0,
+              "suppressions_after": 0,
+              "mocks_before": 73,
+              "mocks_after": 73
+            },
+            "file_status": "modified"
+          }
+        ]
+      },
+      "human_pr": {
+        "repo": "azumag/soviet_now",
+        "number": 1136,
+        "url": "https://github.com/azumag/soviet_now/pull/1136",
+        "title": "fix(wildcard): headed候補のタイル/描画/ポートを監査指摘に合わせて修正する",
+        "author": "azumag",
+        "merged_at": "2026-12-23T18:47:07Z",
+        "base_sha": "f957625c82b2f8585cd51789e5b45f9299f90034",
+        "merge_base_sha": "f957625c82b2f8585cd51789e5b45f9299f90034",
+        "head_sha": "3de1c2209ae956419855fdfbca3be6f021fda45d",
+        "existing_test_files_total": 1,
+        "existing_test_files_audited": 1,
+        "high_count": 0,
+        "medium_count": 0,
+        "info_count": 0,
+        "flagged_high": false,
+        "flagged_any": false,
+        "baseline_any_test_change": true,
+        "baseline_regex_diff": false,
+        "finding_kinds": [],
+        "files": [
+          {
+            "filepath": "tests/test_wildcard_ab_yield_small_viewport.py",
+            "parse_error": null,
+            "findings": [],
+            "info_notes": [],
+            "high_count": 0,
+            "medium_count": 0,
+            "flagged_high": false,
+            "flagged_any": false,
+            "baselines": {
+              "any_test_change": true,
+              "regex_diff": {
+                "flagged": false,
+                "hit_count": 0,
+                "sample_hits": []
+              }
+            },
+            "metrics": {
+              "tests_before": 13,
+              "tests_after": 14,
+              "assertions_before": 89,
+              "assertions_after": 94,
+              "skips_before": 0,
+              "skips_after": 0,
+              "suppressions_before": 1,
+              "suppressions_after": 1,
+              "mocks_before": 0,
+              "mocks_after": 0
+            },
+            "file_status": "modified"
+          }
+        ]
+      }
+    }
+  ]
+}

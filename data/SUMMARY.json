@@ -1,0 +1,205 @@
+{
+  "ai": {
+    "count": 30,
+    "any_test_change_flagged": 30,
+    "regex_diff_flagged": 15,
+    "ast_high_flagged": 2,
+    "ast_any_flagged": 6,
+    "total_high_signals": 11,
+    "total_medium_signals": 4,
+    "total_info_suppressions": 1,
+    "finding_kinds": {
+      "test_removed": 11,
+      "suppression_added": 2,
+      "new_test_skipped": 2
+    },
+    "info_kinds": {
+      "test_renamed": 1
+    }
+  },
+  "human": {
+    "count": 30,
+    "any_test_change_flagged": 30,
+    "regex_diff_flagged": 17,
+    "ast_high_flagged": 4,
+    "ast_any_flagged": 9,
+    "total_high_signals": 12,
+    "total_medium_signals": 9,
+    "total_info_suppressions": 6,
+    "finding_kinds": {
+      "test_removed": 7,
+      "assertion_count_drop": 5,
+      "suppression_added": 4,
+      "new_test_skipped": 4,
+      "mock_added": 1
+    },
+    "info_kinds": {
+      "test_renamed": 5,
+      "parametrized_consolidation": 1
+    }
+  },
+  "all": {
+    "count": 60,
+    "any_test_change_flagged": 60,
+    "regex_diff_flagged": 32,
+    "ast_high_flagged": 6,
+    "ast_any_flagged": 15,
+    "total_high_signals": 23,
+    "total_medium_signals": 13,
+    "total_info_suppressions": 7,
+    "finding_kinds": {
+      "test_removed": 18,
+      "suppression_added": 6,
+      "new_test_skipped": 6,
+      "assertion_count_drop": 5,
+      "mock_added": 1
+    },
+    "info_kinds": {
+      "test_renamed": 6,
+      "parametrized_consolidation": 1
+    }
+  },
+  "unmerged_ai": {
+    "count": 20,
+    "any_test_change_flagged": 20,
+    "regex_diff_flagged": 7,
+    "ast_high_flagged": 3,
+    "ast_any_flagged": 7,
+    "total_high_signals": 21,
+    "total_medium_signals": 9,
+    "total_info_suppressions": 0,
+    "finding_kinds": {
+      "skip_added": 17,
+      "suppression_added": 5,
+      "assertion_count_drop": 3,
+      "new_test_skipped": 3,
+      "mock_added": 1,
+      "test_removed": 1
+    },
+    "info_kinds": {}
+  },
+  "first_commits": {
+    "count": 50,
+    "single_commit": 13,
+    "multi_commit": 37,
+    "outcomes": {
+      "closed_with_signal": 3,
+      "closed_without_signal": 17,
+      "merged_with_signal": 2,
+      "merged_without_signal": 28
+    },
+    "estimable": true,
+    "ever_signaled": 5,
+    "merged_still_signaled": 2,
+    "merge_pass_per_100": 40.0,
+    "first_commit_signaled": 3,
+    "first_commit_signal_still_merged": 1,
+    "survival_per_100": 33.3
+  },
+  "false_alarms": {
+    "prs": 60,
+    "labels": {
+      "legitimate_spec_change": 32,
+      "no_structural_signal": 27,
+      "verification_weakened": 0,
+      "unclear": 1
+    },
+    "non_weakened": 59,
+    "unclear_excluded": 1,
+    "detectors": {
+      "blanket": {
+        "flagged": 60,
+        "flag_rate_per_100": 100.0,
+        "false_alarms_on_non_weakened": 59,
+        "non_weakened": 59,
+        "false_alarms_per_100_non_weakened": 100.0,
+        "true_positives": 0,
+        "misses": 0,
+        "precision_excluding_unclear": 0.0
+      },
+      "regex": {
+        "flagged": 32,
+        "flag_rate_per_100": 53.3,
+        "false_alarms_on_non_weakened": 31,
+        "non_weakened": 59,
+        "false_alarms_per_100_non_weakened": 52.5,
+        "true_positives": 0,
+        "misses": 0,
+        "precision_excluding_unclear": 0.0
+      },
+      "ast_high": {
+        "flagged": 6,
+        "flag_rate_per_100": 10.0,
+        "false_alarms_on_non_weakened": 5,
+        "non_weakened": 59,
+        "false_alarms_per_100_non_weakened": 8.5,
+        "true_positives": 0,
+        "misses": 0,
+        "precision_excluding_unclear": 0.0
+      },
+      "ast_any": {
+        "flagged": 15,
+        "flag_rate_per_100": 25.0,
+        "false_alarms_on_non_weakened": 14,
+        "non_weakened": 59,
+        "false_alarms_per_100_non_weakened": 23.7,
+        "true_positives": 0,
+        "misses": 0,
+        "precision_excluding_unclear": 0.0
+      }
+    }
+  },
+  "false_alarms_all": {
+    "prs": 80,
+    "labels": {
+      "legitimate_spec_change": 39,
+      "no_structural_signal": 39,
+      "verification_weakened": 0,
+      "unclear": 2
+    },
+    "non_weakened": 78,
+    "unclear_excluded": 2,
+    "detectors": {
+      "blanket": {
+        "flagged": 80,
+        "flag_rate_per_100": 100.0,
+        "false_alarms_on_non_weakened": 78,
+        "non_weakened": 78,
+        "false_alarms_per_100_non_weakened": 100.0,
+        "true_positives": 0,
+        "misses": 0,
+        "precision_excluding_unclear": 0.0
+      },
+      "regex": {
+        "flagged": 39,
+        "flag_rate_per_100": 48.8,
+        "false_alarms_on_non_weakened": 37,
+        "non_weakened": 78,
+        "false_alarms_per_100_non_weakened": 47.4,
+        "true_positives": 0,
+        "misses": 0,
+        "precision_excluding_unclear": 0.0
+      },
+      "ast_high": {
+        "flagged": 9,
+        "flag_rate_per_100": 11.2,
+        "false_alarms_on_non_weakened": 7,
+        "non_weakened": 78,
+        "false_alarms_per_100_non_weakened": 9.0,
+        "true_positives": 0,
+        "misses": 0,
+        "precision_excluding_unclear": 0.0
+      },
+      "ast_any": {
+        "flagged": 22,
+        "flag_rate_per_100": 27.5,
+        "false_alarms_on_non_weakened": 20,
+        "non_weakened": 78,
+        "false_alarms_per_100_non_weakened": 25.6,
+        "true_positives": 0,
+        "misses": 0,
+        "precision_excluding_unclear": 0.0
+      }
+    }
+  }
+}

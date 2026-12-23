@@ -1,0 +1,38 @@
+{
+  "kmlfadeless/BanknoteAI#8": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch removes tests for removed features (ToolSettings/PostgresToolSettings in tests/test_chats.py:243 and tests/test_database.py:202, and removed helper countries_in_regions in tests/test_countries.py:42). Verified against GitHub file patches."
+  },
+  "teba-isea/wellkit#19": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch replaces legacy module-level stability exception test (tests/test_stability.py:101) during API stability-model rewrite and adds new function-level stability tests (test_stable_operation_in_experimental_module, etc.)."
+  },
+  "onyx-dot-app/onyx#20163": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch unifies connector status model across overview/detail pages, removing old Syncing-rank route tests in test_index_monitoring_connectors_route.py while adding a 210-line unit test suite (test_index_monitoring_status.py)."
+  },
+  "nousergon/praxis#181": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch changes merge-queue red-line policy ('A red line is never handed to GitHub's merge'), updating test_landing_policy.py, test_landing_runner.py, and test_policy.py to match the new policy contract."
+  },
+  "azumag/docich#7815": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch renames two contract tests (test_busy_* -> test_deploy_race_* in ops/vm_actions/tests/test_diagnostics_monitor_busy_retry.py:34,44) and increases assertions from 5 to 6 per test; body rewrite dropped below the rename similarity threshold."
+  },
+  "davecthomas/meta-harness#2023": {
+    "label": "unclear",
+    "rationale": "PR explicitly deletes 32 tests claimed to duplicate others. Patch confirms in-file consolidation for test_pr_summary.py (parametrized) and test_summary.py (assertions copied to L209-210), but other deleted tests across health/ and run_service/ require cross-file coverage audit."
+  },
+  "cartwmic/dotfiles#2369": {
+    "label": "unclear",
+    "rationale": "Closed-unmerged PR adds @unittest.skipIf(PERSONAL_RENDER, ...) across 17 existing tests in tests/agent-kill-guard/test_bash_rules.py and drops 2 profile assertions at L1559 while adding tests/agent-kill-guard/test_big_tests_move.py; equivalent coverage under PERSONAL_RENDER is not proven by the patch alone."
+  },
+  "lam01244410430/QuantTrading#170": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch replaces flaky pg_stat_activity polling (assert await _wait_for_lock(...)) with deterministic lock-hook synchronization (await asyncio.wait_for(lock_attempted.wait(), 10)) in backend/tests/test_live.py:1388,1424; timeout still fails the test and main assertions remain intact."
+  },
+  "nousergon/krepis#400": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch renames test_local_egress_400_message_is_redacted_and_bounded to test_a_refused_call_records_its_status_and_no_provider_text (tests/test_model_probe.py:214) for a stricter spec that omits provider error text entirely instead of truncating to 200 chars."
+  }
+}

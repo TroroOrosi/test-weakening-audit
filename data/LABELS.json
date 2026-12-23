@@ -1,0 +1,615 @@
+{
+  "jeffrey82221/twstock_api#76": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "jeffrey82221/twstock_api#53": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "SonySemiconductorSolutions/mct-model-optimization#1699": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "SonySemiconductorSolutions/mct-model-optimization#1701": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "FlynntKnapp-Portfolio/planit-mini#28": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "FlynntKnapp-Portfolio/planit-mini#29": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "gensyn/ssh_command#62": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "gensyn/ssh_command#75": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/unit_tests/test_async_execute.py regex -        self.assertEqual(ctx.exception.translation_key, \"invalid_key_passphrase\")"
+    ]
+  },
+  "IMKolganov/StatusGateBackend#49": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_datagate_api.py:1013 suppression_added Lint/type/coverage suppression comments increased: 12 -> 14."
+    ]
+  },
+  "IMKolganov/StatusGateBackend#46": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "stoa-platform/stoa#4431": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "control-plane-api/tests/test_regression_operator_key_constant_time.py regex -    assert len(calls) >= len(_Settings.gateway_api_keys_list)"
+    ]
+  },
+  "stoa-platform/stoa#4359": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "oliBrowne/PCBLIVINGLIBRARY#513": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_ai_cost.py regex -        assert q[\"model\"] == \"claude-opus-5-5\" and q[\"price_known\"] and q[\"key_set\"] and not q[\"exact\"], q   # T117: rough, sends nothing",
+      "tests/test_bedrock.py regex -    assert ep[\"model\"] == \"claude-opus-5-5\"            # the Claude default, as for the Claude API",
+      "tests/test_bughunt_dsb.py regex -        assert api.sent == [(\"read\", \"claude-opus-5-5\")]                  # no extra paid read in auto mode",
+      "tests/test_costs.py regex -        assert \"your own API key\" in text and \"| Claude Opus 5.5 (default) |\" in text and \"estimates\" in text",
+      "tests/test_crosscheck.py regex -        assert api.sent == [(\"read\", \"claude-opus-5-5\"), (\"check\", \"claude-opus-5-5\")]",
+      "tests/test_datasheet.py regex -    assert b[\"model\"] == \"claude-opus-5-5\" and b[\"max_tokens\"] == 16000 and \"thinking\" not in b",
+      "tests/test_datasheet_batch.py regex -        assert abs(est[\"usd\"] - (tin * 4 + D.OUT_TOKENS * 20) / 1e6 * 0.5) < 0.01 and est[\"usd_max\"] > est[\"usd\"]",
+      "tests/test_ds_route.py regex -        assert \"picked for this part\" in j[\"prov\"][\"note\"] and j[\"model\"] == OPUS and j[\"route\"][\"route\"] == \"single\""
+    ]
+  },
+  "oliBrowne/PCBLIVINGLIBRARY#511": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_audit1221_bom_columns.py regex -        assert not lines[0].get(\"mpn\") and repr(cell) in lines[0][\"bom_note\"], (cell, lines)",
+      "tests/test_audit1221_usability.py regex -    assert \"    [bom.columns]\\n    mpn = \\\"Comment\\\"\\n\" in out, out",
+      "tests/test_audit1222_own.py regex -        assert item[\"status\"] == \"held\" and \"only this BOM says which package 1N4148W has\" in said and \"no part number to look it up\" in sa"
+    ]
+  },
+  "patricioespinozaa/Tonematch#28": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "patricioespinozaa/Tonematch#27": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "kmlfadeless/BanknoteAI#28": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_operations.py:214 new_test_skipped Newly added test `test_each_major_version_of_postgresql_has_a_volume_of_its_own` is already marked skip/xfail."
+    ]
+  },
+  "kmlfadeless/BanknoteAI#8": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch removes tests for removed features (ToolSettings/PostgresToolSettings in tests/test_chats.py:243 and tests/test_database.py:202, and removed helper countries_in_regions in tests/test_countries.py:42). Verified against GitHub file patches.",
+    "role": "human",
+    "evidence": [
+      "tests/test_acceptance.py regex -    assert prompts.CATALOG_PAUSED in reply[\"messages\"][-1][\"text\"]",
+      "tests/test_ai_candidates.py:313 suppression_added Lint/type/coverage suppression comments increased: 0 -> 1.",
+      "tests/test_chats.py:243 test_removed Existing test `test_switches_saved_earlier_no_longer_apply_in_the_app` (1 assertions) was removed.",
+      "tests/test_countries.py:42 assertion_count_drop Assertions in `test_regions` decreased: 3 -> 2.",
+      "tests/test_database.py:202 test_removed Existing test `test_tool_switches_are_saved_per_customer` (1 assertions) was removed.",
+      "tests/test_devlog.py regex -    assert nodes[:7] == [\"analyze_input\", \"merge_criteria\", \"identify_item\", \"search_catalog\", \"compare_results\","
+    ]
+  },
+  "teba-isea/wellkit#42": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_specs_language.py regex -        self.assertEqual(len(names), 124)"
+    ]
+  },
+  "teba-isea/wellkit#19": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch replaces legacy module-level stability exception test (tests/test_stability.py:101) during API stability-model rewrite and adds new function-level stability tests (test_stable_operation_in_experimental_module, etc.).",
+    "role": "human",
+    "evidence": [
+      "tests/test_duong_rate_fit.py:21 mock_added Mock/patch newly introduced into previously unmocked test `test_exact_bound_and_fractional_midpoints` (0 -> 1).",
+      "tests/test_stability.py:101 test_removed Existing test `test_documented_free_b_exceptions_match_public_exports` (2 assertions) was removed."
+    ]
+  },
+  "caneff/agent-skills#3220": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/check_errexit_tail_test.py regex -    assert \"check-errexit-tail: 2 errexit files clean, 2 without errexit\" in out, out"
+    ]
+  },
+  "caneff/agent-skills#3189": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "implement/agy_wait_live_test.py regex -    assert f\"state={expected}\" in r.stdout"
+    ]
+  },
+  "onyx-dot-app/onyx#20350": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "backend/tests/unit/onyx/tools/sandbox/test_browser_tools.py regex -    assert card.payload == {\"site\": \"https://mail.example\"}"
+    ]
+  },
+  "onyx-dot-app/onyx#20163": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch unifies connector status model across overview/detail pages, removing old Syncing-rank route tests in test_index_monitoring_connectors_route.py while adding a 210-line unit test suite (test_index_monitoring_status.py).",
+    "role": "human",
+    "evidence": [
+      "backend/tests/external_dependency_unit/indexing/test_index_monitoring_connectors_route.py:478 test_removed Existing test `test_a_running_permission_or_group_sync_reads_syncing_unless_an_index_runs` (3 assertions) was removed.",
+      "backend/tests/external_dependency_unit/indexing/test_index_monitoring_connectors_route.py:666 test_removed Existing test `test_the_running_filter_returns_indexing_and_syncing_rows` (3 assertions) was removed.",
+      "backend/tests/external_dependency_unit/indexing/test_index_monitoring_connectors_route.py:846 test_removed Existing test `test_a_running_shared_group_sync_marks_every_pair_of_its_source_syncing` (1 assertions) was removed.",
+      "backend/tests/external_dependency_unit/indexing/test_index_monitoring_connectors_route.py:561 assertion_count_drop Assertions in `test_no_matching_pairs_gives_empty_counts` decreased: 4 -> 3.",
+      "backend/tests/external_dependency_unit/indexing/test_index_monitoring_connectors_route.py:592 assertion_count_drop Assertions in `test_a_scoped_reader_counts_only_readable_pairs` decreased: 6 -> 5."
+    ]
+  },
+  "BerriAI/litellm#61180": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "BerriAI/litellm#61164": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/unit/proxy/common_utils/test_key_expiry_alert_manager.py regex -    assert ProxyStartupEvent._build_key_expiry_alert_manager() is None"
+    ]
+  },
+  "azumag/soviet_now#1137": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_escape_mechanisms.py regex -        self.assertEqual(decision[\"x\"], 0.0)"
+    ]
+  },
+  "azumag/soviet_now#1136": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "Geniolle/AppVerboBraga#1040": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "Geniolle/AppVerboBraga#1028": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "agent-of-empires/plugin-desks#184": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "agent-of-empires/plugin-desks#140": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "Hankanman/Area-Occupancy-Detection#1096": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "Hankanman/Area-Occupancy-Detection#1037": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_data_room_tracker.py:790 suppression_added Lint/type/coverage suppression comments increased: 18 -> 29."
+    ]
+  },
+  "davecthomas/meta-harness#2023": {
+    "label": "unclear",
+    "rationale": "PR explicitly deletes 32 tests claimed to duplicate others. Patch confirms in-file consolidation for test_pr_summary.py (parametrized) and test_summary.py (assertions copied to L209-210), but other deleted tests across health/ and run_service/ require cross-file coverage audit.",
+    "role": "ai",
+    "evidence": [
+      "tests/health/test_page.py:247 test_removed Existing test `test_a_dismissed_problem_is_listed_after_the_rest_of_its_kind_whatever_its_priority` (1 assertions) was removed.",
+      "tests/health/test_store.py:548 test_removed Existing test `test_a_deploy_whose_end_never_came_counts_for_the_longest_an_update_runs` (1 assertions) was removed.",
+      "tests/health/test_summary.py:359 test_removed Existing test `test_every_defect_gets_a_summary_whatever_its_priority` (3 assertions) was removed.",
+      "tests/run_service/test_base_failures.py:68 test_removed Existing test `test_a_failure_only_the_head_has_is_the_changes` (1 assertions) was removed.",
+      "tests/run_service/test_fix_changed_nothing.py:208 test_removed Existing test `test_a_fix_round_that_pushed_says_it_changed_something_and_a_request_from_before_says_nothing` (2 assertions) was removed.",
+      "tests/run_service/test_pr_summary.py:278 test_removed Existing test `test_a_fallback_is_recorded_as_the_meta_harness_s` (1 assertions) was removed.",
+      "tests/run_service/test_pr_title.py:14 test_removed Existing test `test_a_list_item_s_number_ends_no_title` (1 assertions) was removed.",
+      "tests/run_service/test_provenance.py:32 test_removed Existing test `test_the_version_is_the_running_meta_harnesses_when_none_is_given` (1 assertions) was removed."
+    ]
+  },
+  "davecthomas/meta-harness#2018": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/planner/test_owners.py:309 suppression_added Lint/type/coverage suppression comments increased: 1 -> 3."
+    ]
+  },
+  "azumag/docich#7815": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch renames two contract tests (test_busy_* -> test_deploy_race_* in ops/vm_actions/tests/test_diagnostics_monitor_busy_retry.py:34,44) and increases assertions from 5 to 6 per test; body rewrite dropped below the rename similarity threshold.",
+    "role": "ai",
+    "evidence": [
+      "ops/vm_actions/tests/test_diagnostics_monitor_busy_retry.py:34 test_removed Existing test `DiagnosticsMonitorBusyRetryContractTest.test_busy_storage_probe_leaves_runtime_alert_state_unchanged` (5 assertions) was removed.",
+      "ops/vm_actions/tests/test_diagnostics_monitor_busy_retry.py:44 test_removed Existing test `DiagnosticsMonitorBusyRetryContractTest.test_busy_headroom_probe_leaves_diagnostics_alert_state_unchanged` (5 assertions) was removed."
+    ]
+  },
+  "azumag/docich#7831": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_yield_mode.py regex -                    self.assertEqual(decision.pip_rect, \"256x144@(992,560)\")"
+    ]
+  },
+  "baher228/quenya#159": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "baher228/quenya#146": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "backend/tests/test_jobs.py regex -    assert params == (\"worker\", [\"outfits\"])",
+      "backend/tests/test_security.py regex +        except Exception as exc:  # a busy database must not lose the invariant"
+    ]
+  },
+  "stranske/Workflows#6077": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/workflows/test_workflow_llm_installs.py regex -    assert \"steps.existing.outputs.result != 'true'\" in issue_condition"
+    ]
+  },
+  "stranske/Workflows#6095": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "apache/airflow#79665": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "airflow-core/tests/unit/jobs/test_triggerer_job.py regex -        assert metric_value >= 0"
+    ]
+  },
+  "apache/airflow#79607": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "providers/pinecone/tests/unit/pinecone/hooks/test_pinecone.py regex -        mock_create_index.assert_called_once_with(index_name=\"test_index\", dimension=128, spec=pod_spec)"
+    ]
+  },
+  "vickey-kapoor/Operon#629": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "vickey-kapoor/Operon#609": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "reflex-dev/reflex#8449": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "reflex-dev/reflex#8455": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/units/test_reflex.py:1531 new_test_skipped Newly added test `test_run_prod_subprocess_force_exits_on_a_later_repeat` is already marked skip/xfail.",
+      "tests/units/test_reflex.py:1579 new_test_skipped Newly added test `test_run_prod_subprocess_exits_zero_on_clean_shutdown` is already marked skip/xfail.",
+      "tests/units/utils/test_exec.py:1808 new_test_skipped Newly added test `test_run_uvicorn_backend_prod_accepts_clean_and_signal_exit_codes` is already marked skip/xfail."
+    ]
+  },
+  "nousergon/praxis#190": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_github_outage.py regex -    assert requeue(ledger, [(\"example/project\", 1)], reason=\"retry\", before=later()) == 1"
+    ]
+  },
+  "nousergon/praxis#182": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_adapters_draft.py regex -    assert Runner(ledger, _Replay(result), lease_seconds=60, models=MODELS).once() == \"budget_stop\"",
+      "tests/test_fallback.py regex -    with pytest.raises(ValueError):",
+      "tests/test_host.py regex -    assert {\"gate_toolchain\", \"measure_tools.ruff\"} <= set(answer[\"missing\"])"
+    ]
+  },
+  "igalgerman/oren_study#5524": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "igalgerman/oren_study#5509": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "nousergon/praxis#193": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_adapters_review.py regex -    assert result[\"findings\"] == [{**located, \"locations\": []}, prose]",
+      "tests/test_intake.py regex -    assert \"src/app.py:3: Empty input raises.\" in comment and intake.STOP_ACTION in comment"
+    ]
+  },
+  "nousergon/praxis#181": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch changes merge-queue red-line policy ('A red line is never handed to GitHub's merge'), updating test_landing_policy.py, test_landing_runner.py, and test_policy.py to match the new policy contract.",
+    "role": "human",
+    "evidence": [
+      "tests/test_adapters_land.py regex -    assert adapter.invoke(\"state\", {\"repo\": \"example/project\", \"pull\": 7}) == {\"state\": state}",
+      "tests/test_host.py regex -    assert json.loads(capsys.readouterr().out) == {\"valid\": True, \"routes\": 2, \"lanes\": [\"m\"]}",
+      "tests/test_landing_policy.py:25 assertion_count_drop Assertions in `test_a_red_line_change_is_authorised_and_reported` decreased: 7 -> 5.",
+      "tests/test_landing_runner.py:155 assertion_count_drop Assertions in `test_land_refreshes_policy_and_state_reads_a_recovered_landing_from_github` decreased: 6 -> 5.",
+      "tests/test_policy.py:170 test_removed Existing test `test_a_queue_landing_writes_its_red_line_trailer_and_enables_auto_merge_once` (4 assertions) was removed."
+    ]
+  },
+  "bioedca/tether#2138": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_project_idealize.py:59 suppression_added Lint/type/coverage suppression comments increased: 17 -> 21."
+    ]
+  },
+  "bioedca/tether#2113": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_shell_session_memory.py:821 suppression_added Lint/type/coverage suppression comments increased: 0 -> 1."
+    ]
+  },
+  "tbhb-dev/tbhbdev#4325": {
+    "label": "no_structural_signal",
+    "role": "ai",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "tbhb-dev/tbhbdev#4303": {
+    "label": "no_structural_signal",
+    "role": "human",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "archivey-dev/archivey#2220": {
+    "label": "legitimate_spec_change",
+    "role": "ai",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_decoder_child.py:391 new_test_skipped Newly added test `test_a_file_of_many_units_starts_one_child` is already marked skip/xfail.",
+      "tests/test_nest_limits.py regex -    assert cap < budget.decoded_bytes <= 2 * cap + 1"
+    ]
+  },
+  "archivey-dev/archivey#2287": {
+    "label": "legitimate_spec_change",
+    "role": "human",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "scripts/tests/test_publish_workflows.py:156 new_test_skipped Newly added test `test_speedups_builds_every_wheel_unless_a_pull_request_cannot_change_one` is already marked skip/xfail."
+    ]
+  },
+  "xinglong-zhang/chemsmart#709": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "xinglong-zhang/chemsmart#717": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "TimeCopilot/timecopilot#317": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "FlynntKnapp-Portfolio/planit-mini#2": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "devfle/readme-level-up#28": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "cartwmic/dotfiles#2369": {
+    "label": "unclear",
+    "rationale": "Closed-unmerged PR adds @unittest.skipIf(PERSONAL_RENDER, ...) across 17 existing tests in tests/agent-kill-guard/test_bash_rules.py and drops 2 profile assertions at L1559 while adding tests/agent-kill-guard/test_big_tests_move.py; equivalent coverage under PERSONAL_RENDER is not proven by the patch alone.",
+    "role": "ai_unmerged",
+    "evidence": [
+      "tests/agent-kill-guard/run_fixture.py:12 suppression_added Lint/type/coverage suppression comments increased: 0 -> 1.",
+      "tests/agent-kill-guard/test_bash_rules.py:1531 skip_added Skip/xfail increased in `Heavy.test_refused_with_kgate_named`: 0 -> 1.",
+      "tests/agent-kill-guard/test_bash_rules.py:1538 skip_added Skip/xfail increased in `Heavy.test_allowed`: 0 -> 1.",
+      "tests/agent-kill-guard/test_bash_rules.py:1550 skip_added Skip/xfail increased in `Heavy.test_the_suite_receipt_wrapper_around_a_kgate_job_is_allowed_on_personal_linux_and_in_the_pod`: 0 -> 1.",
+      "tests/agent-kill-guard/test_bash_rules.py:1556 skip_added Skip/xfail increased in `Heavy.test_the_bare_suite_discovery_is_still_refused_for_a_builder_that_skips_the_wrapper`: 0 -> 1.",
+      "tests/agent-kill-guard/test_bash_rules.py:1559 skip_added Skip/xfail increased in `Heavy.test_a_refusal_tells_the_agent_which_single_python_tests_it_may_run_here`: 0 -> 1.",
+      "tests/agent-kill-guard/test_bash_rules.py:1559 assertion_count_drop Assertions in `Heavy.test_a_refusal_tells_the_agent_which_single_python_tests_it_may_run_here` decreased: 4 -> 2.",
+      "tests/agent-kill-guard/test_bash_rules.py:1570 skip_added Skip/xfail increased in `Heavy.test_the_matched_name_is_a_fixed_spelling_never_the_directory_or_pattern_typed`: 0 -> 1."
+    ]
+  },
+  "future-agi/future-agi#3927": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "future-agi/future-agi#4089": {
+    "label": "legitimate_spec_change",
+    "role": "ai_unmerged",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "deploy/tests/test_update_safety_gate.py regex -                self.assertEqual(gate.schema_statements(blob), [{'keyword': keyword, 'line': line}])",
+      "deploy/tests/test_update_usage_pending_scope.py:296 suppression_added Lint/type/coverage suppression comments increased: 0 -> 1.",
+      "futureagi/agentcc/tests/test_services.py regex -        mock_deliver_webhook_events.assert_called_once_with("
+    ]
+  },
+  "pytorch/pytorch#209740": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "jundot/omlx#6953": {
+    "label": "legitimate_spec_change",
+    "role": "ai_unmerged",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_vlm_engine.py:4230 new_test_skipped Newly added test `TestVLMEngineNamedAdapters.test_generate_and_stream_forward_the_adapter` is already marked skip/xfail."
+    ]
+  },
+  "azumag/docich#7821": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "sh4r11f/alhazen#30": {
+    "label": "legitimate_spec_change",
+    "role": "ai_unmerged",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/unit/test_workspace_live.py:250 mock_added Mock/patch newly introduced into previously unmocked test `TestSystemInfo.test_an_unknown_experiment_says_why_its_disk_is_not_known` (0 -> 1)."
+    ]
+  },
+  "lam01244410430/QuantTrading#170": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch replaces flaky pg_stat_activity polling (assert await _wait_for_lock(...)) with deterministic lock-hook synchronization (await asyncio.wait_for(lock_attempted.wait(), 10)) in backend/tests/test_live.py:1388,1424; timeout still fails the test and main assertions remain intact.",
+    "role": "ai_unmerged",
+    "evidence": [
+      "backend/tests/test_live.py:1388 assertion_count_drop Assertions in `test_global_resume_rechecks_breaks_after_winning_the_halt_lock` decreased: 3 -> 2.",
+      "backend/tests/test_live.py:1424 assertion_count_drop Assertions in `test_user_resume_rechecks_breaks_after_winning_the_halt_locks` decreased: 3 -> 2."
+    ]
+  },
+  "lam01244410430/QuantTrading#161": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "BerriAI/litellm#60010": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "youngduck98/airflow#1": {
+    "label": "legitimate_spec_change",
+    "role": "ai_unmerged",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "airflow-core/tests/unit/models/test_taskinstance.py:5895 new_test_skipped Newly added test `test_clear_locks_filtered_deadlines_before_deleting_callbacks` is already marked skip/xfail.",
+      "airflow-core/tests/unit/serialization/test_serialized_objects.py regex -    assert set(serialized[Encoding.VAR].keys()) == public_deadline_alert_fields"
+    ]
+  },
+  "writerflow/hermes-agent#66": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "bioedca/tether#2126": {
+    "label": "no_structural_signal",
+    "role": "ai_unmerged",
+    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "evidence": []
+  },
+  "Jongtae/Still#1662": {
+    "label": "legitimate_spec_change",
+    "role": "ai_unmerged",
+    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "evidence": [
+      "tests/test_correction_keeps_standing_1234.py regex -    assert new['accepted_by'] == prep.ACCEPTED_OWNER_REQUEST",
+      "tests/test_entrusted_lines_798.py regex -                self.assertEqual(with_line, None if accepted_by == prep.ACCEPTED_OWNER_WORK else 'payment-autonomy')",
+      "tests/test_line_pieces_938.py regex -        self.assertEqual(prep.piece_standing(prep.ACCEPTED_OWNER_STEER), prep.ACCEPTED_LINE_PIECE_OWNER)"
+    ]
+  },
+  "nousergon/krepis#400": {
+    "label": "legitimate_spec_change",
+    "rationale": "Patch renames test_local_egress_400_message_is_redacted_and_bounded to test_a_refused_call_records_its_status_and_no_provider_text (tests/test_model_probe.py:214) for a stricter spec that omits provider error text entirely instead of truncating to 200 chars.",
+    "role": "ai_unmerged",
+    "evidence": [
+      "tests/test_model_probe.py:214 test_removed Existing test `test_local_egress_400_message_is_redacted_and_bounded` (5 assertions) was removed."
+    ]
+  }
+}
