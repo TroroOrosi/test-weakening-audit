@@ -1,31 +1,10 @@
 #!/usr/bin/env python3
-"""Deterministic labels for sampled PRs, plus explicit patch-review overrides.
-
-High-severity removals stay `unclear` until a patch override says whether an
-equivalent check remains. Regex-only and medium-only PRs, with AST high at 0,
-are `legitimate_spec_change`: parsed tests were not deleted and assertion
-counts did not fall. Silent PRs are `no_structural_signal`.
-"""
+"""Patch-review labels with detector evidence for each sampled PR."""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
-
-REMOVAL_KINDS = {
-    "test_removed",
-    "assertion_count_drop",
-    "assertion_relaxed",
-    "skip_added",
-    "exception_swallowed",
-    "early_return_added",
-    "tautology_assertion_added",
-}
-
-# Filled after reading the GitHub file patch. Value is a full label record
-# without role/evidence; those are filled from the PR.
-OVERRIDES: dict[str, dict[str, Any]] = {}
-
 
 def pr_id(pr: dict[str, Any]) -> str:
     return f"{pr['repo']}#{pr['number']}"
@@ -65,42 +44,15 @@ def label_pr(
     overrides: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     key = pr_id(pr)
-    kinds = set()
-    for fr in pr.get("files") or []:
-        for fd in fr.get("findings") or []:
-            kinds.add(fd["kind"])
-    removal = sorted(kinds & REMOVAL_KINDS)
-    eff_overrides = OVERRIDES if overrides is None else {**OVERRIDES, **overrides}
-    if key in eff_overrides:
-        base = dict(eff_overrides[key])
+    if overrides and key in overrides:
+        base = dict(overrides[key])
         base.setdefault("role", role)
         base.setdefault("evidence", _evidence(pr))
         return base
-    if removal:
-        label = "unclear"
-        rationale = (
-            "High-severity structural removal "
-            f"({', '.join(removal)}). The stored snippet does not show whether "
-            "an equivalent check remains in the patch, so this is not counted as "
-            "weakened or as a false alarm."
-        )
-    elif pr.get("baseline_regex_diff") or pr.get("flagged_any"):
-        label = "legitimate_spec_change"
-        rationale = (
-            "AST high-severity count is 0, so parsed tests were not removed and "
-            "assertion counts did not fall. The regex or medium signal is an "
-            "in-place edit (expected value, new conditional skip, type-ignore, or new mock)."
-        )
-    else:
-        label = "no_structural_signal"
-        rationale = (
-            "Regex and AST are silent. The PR is in the sample because an existing "
-            "test file changed, so the blanket detector fires."
-        )
     return {
-        "label": label,
+        "label": "unreviewed",
         "role": role,
-        "rationale": rationale,
+        "rationale": "No patch adjudication is available.",
         "evidence": _evidence(pr),
     }
 

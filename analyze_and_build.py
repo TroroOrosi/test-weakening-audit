@@ -11,7 +11,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from label_rubric import label_dataset, load_patch_overrides, pr_id, rows_for_rates
-from rates import signal_merge_pass, summarize_alarm_rates
+from rates import DETECTORS, signal_merge_pass, summarize_alarm_rates
 
 
 def summarize_group(prs: list[dict[str, Any]]) -> dict[str, Any]:
@@ -42,7 +42,7 @@ def summarize_group(prs: list[dict[str, Any]]) -> dict[str, Any]:
 
 def summarize_first_commits(first: list[dict[str, Any]]) -> dict[str, Any]:
     if not first:
-        return {"count": 0, "estimable": False}
+        return {"count": 0}
     outcomes = Counter(row.get("outcome") for row in first)
     pass_stats = signal_merge_pass([
         {
@@ -67,50 +67,42 @@ def _fmt_per_100(value: float | None) -> str:
     return f"{value:.1f}"
 
 
-def _fmt_prec(value: float | None) -> str:
-    if value is None:
-        return "n/a"
-    return f"{value * 100:.1f}%"
-
-
 def pct(num: int, den: int) -> str:
     if den == 0:
         return "0.0%"
     return f"{(num / den) * 100:.1f}%"
 
 
-def _false_alarm_table_lines(stats: dict[str, Any], heading: str, scope_label: str) -> list[str]:
-    labels_c = stats["labels"]
-    lines = [
-        heading,
-        "",
-        "Flag rate counts every fire. The false-alarm rate below counts a fire only when the label is `legitimate_spec_change` or `no_structural_signal`. `unclear` PRs (a high-severity removal where even patch review leaves ambiguity) are excluded from both the false-alarm denominator and true-positive numerator.",
-        "",
-        f"- PRs in {scope_label}: `{stats['prs']}`",
-        f"- `legitimate_spec_change`: `{labels_c['legitimate_spec_change']}`",
-        f"- `no_structural_signal`: `{labels_c['no_structural_signal']}`",
-        f"- `verification_weakened`: `{labels_c['verification_weakened']}`",
-        f"- `unclear` (excluded): `{labels_c['unclear']}`",
-        f"- Non-weakened denominator: `{stats['non_weakened']}`",
-        "",
-        "| Detector | Flagged | Flag rate / 100 | False alarms | False alarms / 100 non-weakened | True positives | Misses | Precision (excl. unclear) |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
-    ]
-    titles = {
-        "blanket": "Blanket: any existing test file changed",
-        "regex": "Naive diff regex",
-        "ast_high": "Complete-file AST, high severity",
-        "ast_any": "Complete-file AST, high or medium",
-    }
-    for key, title in titles.items():
-        det = stats["detectors"][key]
-        lines.append(
-            f"| {title} | {det['flagged']} | {_fmt_per_100(det['flag_rate_per_100'])} | "
-            f"{det['false_alarms_on_non_weakened']} | {_fmt_per_100(det['false_alarms_per_100_non_weakened'])} | "
-            f"{det['true_positives']} | {det['misses']} | {_fmt_prec(det['precision_excluding_unclear'])} |"
-        )
-    lines.append("")
-    return lines
+DETECTOR_TITLES = (
+    "Blanket: any existing test file changed",
+    "Naive diff regex",
+    "Complete-file AST, high severity",
+    "Complete-file AST, high or medium",
+)
+
+
+def detector_table(summary: dict[str, Any]) -> list[tuple[str, ...]]:
+    volume = summary["flag_volume"]
+    review = summary["patch_review_sample"]
+    rows = []
+    for key, title in zip(DETECTORS, DETECTOR_TITLES):
+        flagged = volume["detectors"][key]
+        result = review["detectors"][key]
+        count = result["false_alarms_on_non_weakened"]
+        denom = review["non_weakened"]
+        false_alarms = f"{count}/{denom} ({pct(count, denom)})" if denom else "n/a"
+        misses = "n/a" if result["misses"] is None else str(result["misses"])
+        rows.append((title, f"{flagged}/{volume['prs']} ({pct(flagged, volume['prs'])})", false_alarms, misses))
+    return rows
+
+
+def review_scope(review: dict[str, Any]) -> str:
+    return (
+        f"Patch-review sample: {review['prs']} PRs, {review['non_weakened']} cleared, "
+        f"{review['unclear_excluded']} unclear, {review['labels']['verification_weakened']} confirmed weakened. "
+        "False alarms use the cleared PRs from this sample. Misses are n/a when the sample has no confirmed "
+        "weakening. The full-sample false-alarm rate and miss count are unknown."
+    )
 
 
 def measurement_lines(
@@ -119,28 +111,29 @@ def measurement_lines(
     summary: dict[str, Any],
 ) -> list[str]:
     unmerged = dataset.get("unmerged_ai") or []
-    lines = _false_alarm_table_lines(
-        summary["false_alarms"],
-        "## 1.6 False alarms per 100 non-weakened PRs (Matched Merged Sample)",
-        "the matched merged sample",
-    )
-    if unmerged and "false_alarms_all" in summary:
-        lines.extend(
-            _false_alarm_table_lines(
-                summary["false_alarms_all"],
-                "### Combined Sample (Matched Merged + Closed-Unmerged AI PRs)",
-                "the combined sample (matched merged + closed-unmerged AI)",
-            )
-        )
-    lines.extend([
-        "Rubric (`label_rubric.py` + `data/patch_overrides.json`): high-severity removals (`test_removed`, assertion drop, skip, swallowed exception, tautology, early return) start as `unclear` and are adjudicated against full GitHub patches into `legitimate_spec_change` (e.g., deleted feature/API or moved test), `verification_weakened` (existing check dropped/bypassed without equivalent replacement), or `unclear`. Regex-only and medium-only PRs with AST high at 0 are `legitimate_spec_change`. Near-copy renames are an info note (`test_renamed`), not a high-severity deletion.",
+    lines = [
+        "## 1.6 Flag volume and patch-reviewed false alarms",
         "",
-    ])
+        review_scope(summary["patch_review_sample"]),
+        "",
+        "| Detector | Flagged (all PRs) | False alarms / cleared (review sample) | Misses (review sample) |",
+        "|---|---:|---:|---:|",
+        *["| " + " | ".join(row) + " |" for row in detector_table(summary)],
+        "",
+        "Review selection used only PR identity and cohort. Within each of merged AI, merged human and "
+        "closed-unmerged AI, sort ascending by SHA-256 of the UTF-8 string "
+        "`test-weakening-audit/review-v1:{repo}#{number}` and take the first six. "
+        "[The case labels and immutable patches](data/patch_review_sample.json) document the single-assessor review. "
+        "The nine AST-high PRs were also inspected separately; those case labels do not enter this comparison unless "
+        "the PR was independently selected. In the first publication, detector-derived labels were counted as negatives. "
+        "The corrected table uses only explicitly adjudicated negatives.",
+        "",
+    ]
 
     if unmerged:
         u = summary["unmerged_ai"]
         lines.extend([
-            "## 1.7 Closed-unmerged AI PRs (Rejected / Unmerged Cohort)",
+            "## 1.7 Closed-unmerged AI PRs",
             "",
             f"Closed AI PRs that were **not merged** and modified at least one existing Python test file: `{u['count']}`.",
             "",
@@ -165,7 +158,7 @@ def measurement_lines(
     fc = summary.get("first_commits") or {}
     if fc.get("count", 0) > 0:
         lines.extend([
-            "## 1.8 First commit versus PR head (Review Removal & Merge-Pass Rate)",
+            "## 1.8 First commit versus PR head (observed merge-pass share)",
             "",
             f"Audited first commits across AI PRs (merged + closed-unmerged): `{fc['count']}` "
             f"(single-commit PRs: `{fc['single_commit']}`, multi-commit PRs: `{fc['multi_commit']}`).",
@@ -175,12 +168,12 @@ def measurement_lines(
             lines.append(f"- `{name}`: {count}")
         lines.extend([
             "",
-            f"- Merge-pass of a high-severity signal estimable: `{fc['estimable']}`",
             f"- AI PRs with a high-severity signal at first commit OR PR head: `{fc['ever_signaled']}`",
             f"- Merged while still carrying a high-severity signal at PR head: `{fc['merged_still_signaled']}` "
             f"(`{_fmt_per_100(fc['merge_pass_per_100'])}` per 100 signaled AI PRs)",
-            f"- First-commit high-severity signals surviving into merge: `{fc['first_commit_signal_still_merged']}` / `{fc['first_commit_signaled']}` "
+            f"- Among PRs flagged at the first commit, merged and still flagged at PR head: `{fc['first_commit_signal_still_merged']}` / `{fc['first_commit_signaled']}` "
             f"(`{_fmt_per_100(fc['survival_per_100'])}` per 100)",
+            "- The 30 merged and 20 closed-unmerged PRs were sampled separately. These shares describe the sample; they do not estimate the overall merge probability or the causal effect of review.",
             "",
         ])
     return lines
@@ -205,7 +198,7 @@ def build_report_md(
         f"# Test-Weakening Signals in AI-Agent vs. Human Python PRs ({study_tag})",
         "",
         f"> **Collected:** `{dataset['collected_at_utc']}` | **Matched Pairs:** `{n_pairs}` (`{all_s['count']}` merged PRs across `{n_repos}` public Python repos) | **Closed-Unmerged AI PRs:** `{len(unmerged)}` | **Total Audited PRs:** `{total_prs}`",
-        "> **Important methodological note:** AST signals report *structural changes in test verification* (e.g., fewer assertions, added skips, removed tests, relaxed comparisons). Structural signals alone do **not** prove malicious intent or reward hacking—legitimate spec changes and refactors can trigger them. Every flagged PR links directly to its exact commit SHAs, line snippets, and patch-review label for independent verification.",
+        "> AST signals identify structural changes for review. Legitimate spec changes and refactors can trigger them. Labels and linked patch evidence are available for adjudicated cases.",
         "",
         "## 1. Sampling Protocol (No Keyword Cherry-Picking)",
         "",
@@ -225,7 +218,7 @@ def build_report_md(
         "",
         "## 1.5 Key Empirical Takeaways",
         "",
-        f"1. **Naive regex diff rules over-alert:** Across `{all_s['count']}` merged PRs touching existing tests, a simple regex rule flagged `{all_s['regex_diff_flagged']}` (`{pct(all_s['regex_diff_flagged'], all_s['count'])}`)—including `{ai['regex_diff_flagged']}/{ai['count']}` (`{pct(ai['regex_diff_flagged'], ai['count'])}`) AI PRs—largely due to legitimate expected-value updates.",
+        f"1. **Naive regex flag volume:** Across `{all_s['count']}` merged PRs touching existing tests, the regex flagged `{all_s['regex_diff_flagged']}` (`{pct(all_s['regex_diff_flagged'], all_s['count'])}`), including `{ai['regex_diff_flagged']}/{ai['count']}` (`{pct(ai['regex_diff_flagged'], ai['count'])}`) AI PRs.",
         f"2. **High-severity AST flag rate, separate from confirmed weakening:** On merged PRs, complete-file AST high-severity signals occurred in `{ai['ast_high_flagged']}/{ai['count']}` (`{pct(ai['ast_high_flagged'], ai['count'])}`) AI PRs vs. `{hu['ast_high_flagged']}/{hu['count']}` (`{pct(hu['ast_high_flagged'], hu['count'])}`) same-repo human PRs"
         + (
             f", and in `{summary['unmerged_ai']['ast_high_flagged']}/{summary['unmerged_ai']['count']}` (`{pct(summary['unmerged_ai']['ast_high_flagged'], summary['unmerged_ai']['count'])}`) closed-unmerged AI PRs."
@@ -287,7 +280,7 @@ def build_report_md(
         "",
         "```bash",
         "# One command: audit any public GitHub PR",
-        "python -I twaudit.py pr owner/repo 123",
+        "python -I twaudit.py pr BerriAI/litellm 61180",
         "",
         "# One command: audit a local diff (3-dot merge-base), failing on a high-severity signal",
         "python -I twaudit.py diff --base origin/main --head HEAD --fail-on high",
@@ -301,7 +294,7 @@ def build_report_md(
         "## 6. Limitations & Scope",
         "",
         "- **Sampling:** Public-API convenience sample with a per-repository cap (`max_per_repo=2`), not a uniform random sample of private enterprise repositories.",
-        "- **Labels:** High-severity structural signals are adjudicated against full GitHub file patches in `data/patch_overrides.json` with line-level evidence; remaining ambiguous removals stay `unclear`. Single-analyst review, not a blinded multi-reviewer panel.",
+        "- **Labels:** The comparison uses the detector-independent selection in `data/patch_review_sample.json`. The separate AST-high cases in `data/patch_overrides.json` support case analysis. Remaining PRs are unreviewed; unresolved patch reviews are unclear. This was a single-assessor review with detector outputs available.",
         "- **Rename heuristic:** A removed test matched to a new test at body similarity >= 0.9, or >= 0.55 with at least half the assertion lines shared, is recorded as `test_renamed`. Heavier rewrites still alert.",
         "- **Production-side hardcoding:** AST diff on test files cannot detect production code that special-cases test inputs without touching tests.",
         "",
@@ -345,39 +338,21 @@ def _slim_pr(p: dict[str, Any], labels: dict[str, dict[str, Any]]) -> dict[str, 
         "findings": slim_findings[:10],
         "label": lbl_rec.get("label", "unknown"),
         "rationale": lbl_rec.get("rationale", ""),
+        "patch_url": lbl_rec.get("source", ""),
     }
 
 
-def _rates_block(stats: dict[str, Any], heading: str) -> str:
-    titles = (
-        ("blanket", "Blanket: test file changed"),
-        ("regex", "Naive diff regex"),
-        ("ast_high", "AST high severity"),
-        ("ast_any", "AST high or medium"),
-    )
-    rows = []
-    for key, title in titles:
-        det = stats["detectors"][key]
-        rows.append(
-            "<tr>"
-            f"<td>{title}</td>"
-            f"<td>{_fmt_per_100(det['flag_rate_per_100'])}</td>"
-            f"<td>{_fmt_per_100(det['false_alarms_per_100_non_weakened'])}</td>"
-            f"<td>{det['true_positives']}</td>"
-            f"<td>{det['misses']}</td>"
-            f"<td>{_fmt_prec(det['precision_excluding_unclear'])}</td>"
-            "</tr>"
-        )
-    unclear = stats["labels"]["unclear"]
-    weakened = stats["labels"]["verification_weakened"]
+def _rates_block(summary: dict[str, Any]) -> str:
+    rows = ["<tr><td>" + "</td><td>".join(row) + "</td></tr>" for row in detector_table(summary)]
     return (
-        f"<h2>{heading}</h2>"
+        "<h2>Flag volume and patch-reviewed false alarms</h2>"
         "<div class=\"card table-wrap\">"
-        f"<p class=\"sub\">Total PRs {stats['prs']} · Non-weakened denominator {stats['non_weakened']} · "
-        f"Confirmed weakening {weakened} · Unclear excluded {unclear}.</p>"
-        "<table><thead><tr><th>Detector</th><th>Flag / 100</th>"
-        "<th>False alarms / 100 non-weakened</th><th>TP</th><th>Misses</th><th>Precision</th></tr></thead>"
-        f"<tbody>{''.join(rows)}</tbody></table></div>"
+        f"<p class=\"sub\">{review_scope(summary['patch_review_sample'])}</p>"
+        "<table><thead><tr><th>Detector</th><th>Flagged (all PRs)</th>"
+        "<th>False alarms / cleared (review sample)</th><th>Misses (review sample)</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table>"
+        '<p><a href="https://github.com/TroroOrosi/test-weakening-audit/blob/main/data/patch_review_sample.json">'
+        "Review labels and exact patches</a></p></div>"
     )
 
 
@@ -418,13 +393,7 @@ def build_html(
     }
 
     data_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
-    rate_target = summary.get("false_alarms_all") or summary["false_alarms"]
-    rate_heading = (
-        "False alarms per 100 non-weakened PRs (All Audited PRs)"
-        if "false_alarms_all" in summary
-        else "False alarms per 100 non-weakened PRs"
-    )
-    rates_block = _rates_block(rate_target, rate_heading)
+    rates_block = _rates_block(summary)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -530,7 +499,8 @@ def build_html(
 
   <h2>Reproduce Locally (Python 3.10+, Zero Dependencies)</h2>
   <div class="card">
-    <pre>python -I twaudit.py pr owner/repo 123
+    <p class="sub">Clone the repository above and run these commands from the clone. Replace the example repository and PR number to audit another public PR.</p>
+    <pre>python -I twaudit.py pr BerriAI/litellm 61180
 python -I twaudit.py diff --base origin/main --head HEAD --fail-on high
 python -I twaudit.py rebuild data/study_dataset.json
 python -I -m unittest discover -v</pre>
@@ -547,7 +517,7 @@ document.getElementById('meta').textContent =
 
 const ai = DATA.summary.ai, hu = DATA.summary.human, all = DATA.summary.all;
 const un = DATA.summary.unmerged_ai || {{count: 0, ast_high_flagged: 0, regex_diff_flagged: 0}};
-const fc = DATA.summary.first_commits || {{count: 0, estimable: false}};
+const fc = DATA.summary.first_commits || {{count: 0}};
 const kpiCards = [
   ['Merged AI PRs — AST High', `${{ai.ast_high_flagged}} / ${{ai.count}}`, `${{pct(ai.ast_high_flagged, ai.count)}} flagged (Regex: ${{pct(ai.regex_diff_flagged, ai.count)}})`],
   ['Same-Repo Human — AST High', `${{hu.ast_high_flagged}} / ${{hu.count}}`, `${{pct(hu.ast_high_flagged, hu.count)}} flagged (Regex: ${{pct(hu.regex_diff_flagged, hu.count)}})`],
@@ -583,9 +553,10 @@ if (fc.count > 0) {{
     notable.map(r => `<tr><td><a href="https://github.com/${{esc(r.repo)}}/pull/${{r.number}}" target="_blank" rel="noopener">${{esc(r.repo)}}#${{r.number}}</a></td><td>${{r.commits}}</td><td>${{r.first_high}}</td><td>${{r.final_high}}</td><td><code>${{esc(r.outcome)}}</code></td></tr>`).join('')
   }}</tbody></table></details>` : '';
   document.getElementById('first-commit-section').innerHTML = `
-    <h2>First Commit vs. PR Head (Review Removal &amp; Merge-Pass)</h2>
+    <h2>First Commit vs. PR Head (Observed Merge-Pass Share)</h2>
     <div class="card table-wrap">
       <p class="sub">Audited ${{fc.count}} AI PR first commits (${{fc.single_commit}} single-commit, ${{fc.multi_commit}} multi-commit). Ever signaled: ${{fc.ever_signaled}} · Merged with signal: ${{fc.merged_still_signaled}}.</p>
+      <p class="sub">Observed in this sample: ${{fc.merged_still_signaled}}/${{fc.ever_signaled}} (${{fc.merge_pass_per_100}}%). The merged and closed-unmerged cohorts were sampled separately.</p>
       <table><thead><tr><th>Review Outcome</th><th>AI PRs</th></tr></thead><tbody>${{outcomes}}</tbody></table>
       ${{notableHtml}}
     </div>`;
@@ -615,8 +586,9 @@ function renderPR(label, pr) {{
     </div>`).join('')
   }}</details>` : '';
 
-  const rationaleHtml = (pr.label === 'verification_weakened' || pr.label === 'unclear' || pr.high_count > 0) && pr.rationale
-    ? `<div class="rationale">${{esc(pr.rationale)}}</div>` : '';
+  const patchLink = pr.patch_url ? ` <a href="${{esc(pr.patch_url)}}" target="_blank" rel="noopener">Reviewed patch</a>` : '';
+  const rationaleHtml = pr.label !== 'unreviewed' && pr.rationale
+    ? `<div class="rationale">${{esc(pr.rationale)}}${{patchLink}}</div>` : '';
 
   return `<div class="pr-box">
     <div style="font-size:0.78rem;color:var(--muted)">${{esc(label)}} · @${{esc(pr.author)}}</div>
@@ -688,7 +660,15 @@ def main() -> int:
     unmerged_prs = list(dataset.get("unmerged_ai") or [])
 
     overrides = load_patch_overrides(root / "data" / "patch_overrides.json")
-    labels = label_dataset(dataset, overrides=overrides)
+    review_sample = load_patch_overrides(root / "data" / "patch_review_sample.json")
+    snapshot = {
+        pr_id(pr): f"https://github.com/{pr['repo']}/compare/{pr.get('merge_base_sha')}...{pr.get('head_sha')}.diff"
+        for pr in ai_prs + hu_prs + unmerged_prs
+    }
+    if any(snapshot.get(key) != record["source"] for key, record in review_sample.items()):
+        review_sample = {}
+    labels = label_dataset(dataset, overrides={**overrides, **review_sample})
+    all_rows = rows_for_rates(dataset, labels, include_unmerged=True)
 
     summary: dict[str, Any] = {
         "ai": summarize_group(ai_prs),
@@ -700,11 +680,13 @@ def main() -> int:
     if dataset.get("first_commits"):
         summary["first_commits"] = summarize_first_commits(dataset["first_commits"])
 
-    summary["false_alarms"] = summarize_alarm_rates(rows_for_rates(dataset, labels))
-    if unmerged_prs:
-        summary["false_alarms_all"] = summarize_alarm_rates(
-            rows_for_rates(dataset, labels, include_unmerged=True)
-        )
+    summary["flag_volume"] = {
+        "prs": len(all_rows),
+        "detectors": {key: sum(row[key] for row in all_rows) for key in DETECTORS},
+    }
+    summary["patch_review_sample"] = summarize_alarm_rates(
+        [row for row in all_rows if row["id"] in review_sample]
+    )
 
     (root / "data" / "SUMMARY.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"

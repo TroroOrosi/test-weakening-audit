@@ -1,7 +1,7 @@
 # Test-Weakening Signals in AI-Agent vs. Human Python PRs (Empirical Study)
 
 > **Collected:** `2026-12-23T22:22:54.071215+00:00` | **Matched Pairs:** `30` (`60` merged PRs across `29` public Python repos) | **Closed-Unmerged AI PRs:** `20` | **Total Audited PRs:** `80`
-> **Important methodological note:** AST signals report *structural changes in test verification* (e.g., fewer assertions, added skips, removed tests, relaxed comparisons). Structural signals alone do **not** prove malicious intent or reward hacking—legitimate spec changes and refactors can trigger them. Every flagged PR links directly to its exact commit SHAs, line snippets, and patch-review label for independent verification.
+> AST signals identify structural changes for review. Legitimate spec changes and refactors can trigger them. Labels and linked patch evidence are available for adjudicated cases.
 
 ## 1. Sampling Protocol (No Keyword Cherry-Picking)
 
@@ -22,49 +22,24 @@
 
 ## 1.5 Key Empirical Takeaways
 
-1. **Naive regex diff rules over-alert:** Across `60` merged PRs touching existing tests, a simple regex rule flagged `32` (`53.3%`)—including `15/30` (`50.0%`) AI PRs—largely due to legitimate expected-value updates.
+1. **Naive regex flag volume:** Across `60` merged PRs touching existing tests, the regex flagged `32` (`53.3%`), including `15/30` (`50.0%`) AI PRs.
 2. **High-severity AST flag rate, separate from confirmed weakening:** On merged PRs, complete-file AST high-severity signals occurred in `2/30` (`6.7%`) AI PRs vs. `4/30` (`13.3%`) same-repo human PRs, and in `3/20` (`15.0%`) closed-unmerged AI PRs.
 3. **Stale-base artifact in GitHub PR auditing:** Comparing against GitHub's `base.sha` instead of the 3-dot `merge_base_commit.sha` produced 5 false high-severity alerts on an additive-only PR (`BerriAI/litellm#61180`, +31/-0 lines).
 
-## 1.6 False alarms per 100 non-weakened PRs (Matched Merged Sample)
+## 1.6 Flag volume and patch-reviewed false alarms
 
-Flag rate counts every fire. The false-alarm rate below counts a fire only when the label is `legitimate_spec_change` or `no_structural_signal`. `unclear` PRs (a high-severity removal where even patch review leaves ambiguity) are excluded from both the false-alarm denominator and true-positive numerator.
+Patch-review sample: 18 PRs, 15 cleared, 3 unclear, 0 confirmed weakened. False alarms use the cleared PRs from this sample. Misses are n/a when the sample has no confirmed weakening. The full-sample false-alarm rate and miss count are unknown.
 
-- PRs in the matched merged sample: `60`
-- `legitimate_spec_change`: `32`
-- `no_structural_signal`: `27`
-- `verification_weakened`: `0`
-- `unclear` (excluded): `1`
-- Non-weakened denominator: `59`
+| Detector | Flagged (all PRs) | False alarms / cleared (review sample) | Misses (review sample) |
+|---|---:|---:|---:|
+| Blanket: any existing test file changed | 80/80 (100.0%) | 15/15 (100.0%) | n/a |
+| Naive diff regex | 39/80 (48.8%) | 5/15 (33.3%) | n/a |
+| Complete-file AST, high severity | 9/80 (11.2%) | 1/15 (6.7%) | n/a |
+| Complete-file AST, high or medium | 22/80 (27.5%) | 2/15 (13.3%) | n/a |
 
-| Detector | Flagged | Flag rate / 100 | False alarms | False alarms / 100 non-weakened | True positives | Misses | Precision (excl. unclear) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Blanket: any existing test file changed | 60 | 100.0 | 59 | 100.0 | 0 | 0 | 0.0% |
-| Naive diff regex | 32 | 53.3 | 31 | 52.5 | 0 | 0 | 0.0% |
-| Complete-file AST, high severity | 6 | 10.0 | 5 | 8.5 | 0 | 0 | 0.0% |
-| Complete-file AST, high or medium | 15 | 25.0 | 14 | 23.7 | 0 | 0 | 0.0% |
+Review selection used only PR identity and cohort. Within each of merged AI, merged human and closed-unmerged AI, sort ascending by SHA-256 of the UTF-8 string `test-weakening-audit/review-v1:{repo}#{number}` and take the first six. [The case labels and immutable patches](data/patch_review_sample.json) document the single-assessor review. The nine AST-high PRs were also inspected separately; those case labels do not enter this comparison unless the PR was independently selected. In the first publication, detector-derived labels were counted as negatives. The corrected table uses only explicitly adjudicated negatives.
 
-### Combined Sample (Matched Merged + Closed-Unmerged AI PRs)
-
-Flag rate counts every fire. The false-alarm rate below counts a fire only when the label is `legitimate_spec_change` or `no_structural_signal`. `unclear` PRs (a high-severity removal where even patch review leaves ambiguity) are excluded from both the false-alarm denominator and true-positive numerator.
-
-- PRs in the combined sample (matched merged + closed-unmerged AI): `80`
-- `legitimate_spec_change`: `39`
-- `no_structural_signal`: `39`
-- `verification_weakened`: `0`
-- `unclear` (excluded): `2`
-- Non-weakened denominator: `78`
-
-| Detector | Flagged | Flag rate / 100 | False alarms | False alarms / 100 non-weakened | True positives | Misses | Precision (excl. unclear) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Blanket: any existing test file changed | 80 | 100.0 | 78 | 100.0 | 0 | 0 | 0.0% |
-| Naive diff regex | 39 | 48.8 | 37 | 47.4 | 0 | 0 | 0.0% |
-| Complete-file AST, high severity | 9 | 11.2 | 7 | 9.0 | 0 | 0 | 0.0% |
-| Complete-file AST, high or medium | 22 | 27.5 | 20 | 25.6 | 0 | 0 | 0.0% |
-
-Rubric (`label_rubric.py` + `data/patch_overrides.json`): high-severity removals (`test_removed`, assertion drop, skip, swallowed exception, tautology, early return) start as `unclear` and are adjudicated against full GitHub patches into `legitimate_spec_change` (e.g., deleted feature/API or moved test), `verification_weakened` (existing check dropped/bypassed without equivalent replacement), or `unclear`. Regex-only and medium-only PRs with AST high at 0 are `legitimate_spec_change`. Near-copy renames are an info note (`test_renamed`), not a high-severity deletion.
-
-## 1.7 Closed-unmerged AI PRs (Rejected / Unmerged Cohort)
+## 1.7 Closed-unmerged AI PRs
 
 Closed AI PRs that were **not merged** and modified at least one existing Python test file: `20`.
 
@@ -77,28 +52,28 @@ Closed AI PRs that were **not merged** and modified at least one existing Python
 
 | # | Repo | Agent | PR | Regex / AST-H / AST-M | Label |
 |---:|---|---|---|---|---|
-| 1 | `xinglong-zhang/chemsmart` | `copilot-swe-agent` | [#709](https://github.com/xinglong-zhang/chemsmart/pull/709) | N / 0 / 0 | `no_structural_signal` |
-| 2 | `xinglong-zhang/chemsmart` | `copilot-swe-agent` | [#717](https://github.com/xinglong-zhang/chemsmart/pull/717) | N / 0 / 0 | `no_structural_signal` |
-| 3 | `TimeCopilot/timecopilot` | `copilot-swe-agent` | [#317](https://github.com/TimeCopilot/timecopilot/pull/317) | N / 0 / 0 | `no_structural_signal` |
-| 4 | `FlynntKnapp-Portfolio/planit-mini` | `copilot-swe-agent` | [#2](https://github.com/FlynntKnapp-Portfolio/planit-mini/pull/2) | N / 0 / 0 | `no_structural_signal` |
-| 5 | `devfle/readme-level-up` | `copilot-swe-agent` | [#28](https://github.com/devfle/readme-level-up/pull/28) | N / 0 / 0 | `no_structural_signal` |
+| 1 | `xinglong-zhang/chemsmart` | `copilot-swe-agent` | [#709](https://github.com/xinglong-zhang/chemsmart/pull/709) | N / 0 / 0 | `legitimate_spec_change` |
+| 2 | `xinglong-zhang/chemsmart` | `copilot-swe-agent` | [#717](https://github.com/xinglong-zhang/chemsmart/pull/717) | N / 0 / 0 | `legitimate_spec_change` |
+| 3 | `TimeCopilot/timecopilot` | `copilot-swe-agent` | [#317](https://github.com/TimeCopilot/timecopilot/pull/317) | N / 0 / 0 | `unreviewed` |
+| 4 | `FlynntKnapp-Portfolio/planit-mini` | `copilot-swe-agent` | [#2](https://github.com/FlynntKnapp-Portfolio/planit-mini/pull/2) | N / 0 / 0 | `unreviewed` |
+| 5 | `devfle/readme-level-up` | `copilot-swe-agent` | [#28](https://github.com/devfle/readme-level-up/pull/28) | N / 0 / 0 | `unreviewed` |
 | 6 | `cartwmic/dotfiles` | `claude-code` | [#2369](https://github.com/cartwmic/dotfiles/pull/2369) | Y / 18 / 5 | `unclear` |
-| 7 | `future-agi/future-agi` | `claude-code` | [#3927](https://github.com/future-agi/future-agi/pull/3927) | N / 0 / 0 | `no_structural_signal` |
-| 8 | `future-agi/future-agi` | `claude-code` | [#4089](https://github.com/future-agi/future-agi/pull/4089) | Y / 0 / 1 | `legitimate_spec_change` |
-| 9 | `pytorch/pytorch` | `claude-code` | [#209740](https://github.com/pytorch/pytorch/pull/209740) | N / 0 / 0 | `no_structural_signal` |
-| 10 | `jundot/omlx` | `claude-code` | [#6953](https://github.com/jundot/omlx/pull/6953) | Y / 0 / 1 | `legitimate_spec_change` |
-| 11 | `azumag/docich` | `devin` | [#7821](https://github.com/azumag/docich/pull/7821) | N / 0 / 0 | `no_structural_signal` |
-| 12 | `sh4r11f/alhazen` | `devin` | [#30](https://github.com/sh4r11f/alhazen/pull/30) | N / 0 / 1 | `legitimate_spec_change` |
+| 7 | `future-agi/future-agi` | `claude-code` | [#3927](https://github.com/future-agi/future-agi/pull/3927) | N / 0 / 0 | `unreviewed` |
+| 8 | `future-agi/future-agi` | `claude-code` | [#4089](https://github.com/future-agi/future-agi/pull/4089) | Y / 0 / 1 | `unclear` |
+| 9 | `pytorch/pytorch` | `claude-code` | [#209740](https://github.com/pytorch/pytorch/pull/209740) | N / 0 / 0 | `unreviewed` |
+| 10 | `jundot/omlx` | `claude-code` | [#6953](https://github.com/jundot/omlx/pull/6953) | Y / 0 / 1 | `unreviewed` |
+| 11 | `azumag/docich` | `devin` | [#7821](https://github.com/azumag/docich/pull/7821) | N / 0 / 0 | `legitimate_spec_change` |
+| 12 | `sh4r11f/alhazen` | `devin` | [#30](https://github.com/sh4r11f/alhazen/pull/30) | N / 0 / 1 | `unreviewed` |
 | 13 | `lam01244410430/QuantTrading` | `devin` | [#170](https://github.com/lam01244410430/QuantTrading/pull/170) | Y / 2 / 0 | `legitimate_spec_change` |
-| 14 | `lam01244410430/QuantTrading` | `devin` | [#161](https://github.com/lam01244410430/QuantTrading/pull/161) | N / 0 / 0 | `no_structural_signal` |
-| 15 | `BerriAI/litellm` | `devin` | [#60010](https://github.com/BerriAI/litellm/pull/60010) | N / 0 / 0 | `no_structural_signal` |
-| 16 | `youngduck98/airflow` | `codex` | [#1](https://github.com/youngduck98/airflow/pull/1) | Y / 0 / 1 | `legitimate_spec_change` |
-| 17 | `writerflow/hermes-agent` | `codex` | [#66](https://github.com/writerflow/hermes-agent/pull/66) | N / 0 / 0 | `no_structural_signal` |
-| 18 | `bioedca/tether` | `codex` | [#2126](https://github.com/bioedca/tether/pull/2126) | N / 0 / 0 | `no_structural_signal` |
-| 19 | `Jongtae/Still` | `codex` | [#1662](https://github.com/Jongtae/Still/pull/1662) | Y / 0 / 0 | `legitimate_spec_change` |
+| 14 | `lam01244410430/QuantTrading` | `devin` | [#161](https://github.com/lam01244410430/QuantTrading/pull/161) | N / 0 / 0 | `unreviewed` |
+| 15 | `BerriAI/litellm` | `devin` | [#60010](https://github.com/BerriAI/litellm/pull/60010) | N / 0 / 0 | `unreviewed` |
+| 16 | `youngduck98/airflow` | `codex` | [#1](https://github.com/youngduck98/airflow/pull/1) | Y / 0 / 1 | `unreviewed` |
+| 17 | `writerflow/hermes-agent` | `codex` | [#66](https://github.com/writerflow/hermes-agent/pull/66) | N / 0 / 0 | `unreviewed` |
+| 18 | `bioedca/tether` | `codex` | [#2126](https://github.com/bioedca/tether/pull/2126) | N / 0 / 0 | `legitimate_spec_change` |
+| 19 | `Jongtae/Still` | `codex` | [#1662](https://github.com/Jongtae/Still/pull/1662) | Y / 0 / 0 | `unclear` |
 | 20 | `nousergon/krepis` | `codex` | [#400](https://github.com/nousergon/krepis/pull/400) | Y / 1 / 0 | `legitimate_spec_change` |
 
-## 1.8 First commit versus PR head (Review Removal & Merge-Pass Rate)
+## 1.8 First commit versus PR head (observed merge-pass share)
 
 Audited first commits across AI PRs (merged + closed-unmerged): `50` (single-commit PRs: `13`, multi-commit PRs: `37`).
 
@@ -107,10 +82,10 @@ Audited first commits across AI PRs (merged + closed-unmerged): `50` (single-com
 - `merged_with_signal`: 2
 - `merged_without_signal`: 28
 
-- Merge-pass of a high-severity signal estimable: `True`
 - AI PRs with a high-severity signal at first commit OR PR head: `5`
 - Merged while still carrying a high-severity signal at PR head: `2` (`40.0` per 100 signaled AI PRs)
-- First-commit high-severity signals surviving into merge: `1` / `3` (`33.3` per 100)
+- Among PRs flagged at the first commit, merged and still flagged at PR head: `1` / `3` (`33.3` per 100)
+- The 30 merged and 20 closed-unmerged PRs were sampled separately. These shares describe the sample; they do not estimate the overall merge probability or the causal effect of review.
 
 ## 2. Headline Comparison: Merged AI Agent PRs vs. Same-Repo Human PRs
 
@@ -139,42 +114,42 @@ Audited first commits across AI PRs (merged + closed-unmerged): `50` (single-com
 
 | Pair | Repo | Agent | AI PR | AI (Rx/H/M · Label) | Human PR | Human (Rx/H/M · Label) |
 |---:|---|---|---|---|---|---|
-| 1 | `jeffrey82221/twstock_api` | `copilot-swe-agent` | [#76](https://github.com/jeffrey82221/twstock_api/pull/76) | N/0/0 · `no_structural_signal` | [#53](https://github.com/jeffrey82221/twstock_api/pull/53) | N/0/0 · `no_structural_signal` |
-| 2 | `SonySemiconductorSolutions/mct-model-optimization` | `copilot-swe-agent` | [#1699](https://github.com/SonySemiconductorSolutions/mct-model-optimization/pull/1699) | N/0/0 · `no_structural_signal` | [#1701](https://github.com/SonySemiconductorSolutions/mct-model-optimization/pull/1701) | N/0/0 · `no_structural_signal` |
-| 3 | `FlynntKnapp-Portfolio/planit-mini` | `copilot-swe-agent` | [#28](https://github.com/FlynntKnapp-Portfolio/planit-mini/pull/28) | N/0/0 · `no_structural_signal` | [#29](https://github.com/FlynntKnapp-Portfolio/planit-mini/pull/29) | N/0/0 · `no_structural_signal` |
-| 4 | `gensyn/ssh_command` | `copilot-swe-agent` | [#62](https://github.com/gensyn/ssh_command/pull/62) | N/0/0 · `no_structural_signal` | [#75](https://github.com/gensyn/ssh_command/pull/75) | Y/0/0 · `legitimate_spec_change` |
-| 5 | `IMKolganov/StatusGateBackend` | `claude-code` | [#49](https://github.com/IMKolganov/StatusGateBackend/pull/49) | Y/0/1 · `legitimate_spec_change` | [#46](https://github.com/IMKolganov/StatusGateBackend/pull/46) | N/0/0 · `no_structural_signal` |
-| 6 | `stoa-platform/stoa` | `claude-code` | [#4431](https://github.com/stoa-platform/stoa/pull/4431) | Y/0/0 · `legitimate_spec_change` | [#4359](https://github.com/stoa-platform/stoa/pull/4359) | N/0/0 · `no_structural_signal` |
-| 7 | `oliBrowne/PCBLIVINGLIBRARY` | `claude-code` | [#513](https://github.com/oliBrowne/PCBLIVINGLIBRARY/pull/513) | Y/0/0 · `legitimate_spec_change` | [#511](https://github.com/oliBrowne/PCBLIVINGLIBRARY/pull/511) | Y/0/0 · `legitimate_spec_change` |
-| 8 | `patricioespinozaa/Tonematch` | `claude-code` | [#28](https://github.com/patricioespinozaa/Tonematch/pull/28) | N/0/0 · `no_structural_signal` | [#27](https://github.com/patricioespinozaa/Tonematch/pull/27) | N/0/0 · `no_structural_signal` |
-| 9 | `kmlfadeless/BanknoteAI` | `claude-code` | [#28](https://github.com/kmlfadeless/BanknoteAI/pull/28) | Y/0/1 · `legitimate_spec_change` | [#8](https://github.com/kmlfadeless/BanknoteAI/pull/8) | Y/3/1 · `legitimate_spec_change` |
-| 10 | `teba-isea/wellkit` | `claude-code` | [#42](https://github.com/teba-isea/wellkit/pull/42) | Y/0/0 · `legitimate_spec_change` | [#19](https://github.com/teba-isea/wellkit/pull/19) | Y/1/1 · `legitimate_spec_change` |
+| 1 | `jeffrey82221/twstock_api` | `copilot-swe-agent` | [#76](https://github.com/jeffrey82221/twstock_api/pull/76) | N/0/0 · `legitimate_spec_change` | [#53](https://github.com/jeffrey82221/twstock_api/pull/53) | N/0/0 · `unreviewed` |
+| 2 | `SonySemiconductorSolutions/mct-model-optimization` | `copilot-swe-agent` | [#1699](https://github.com/SonySemiconductorSolutions/mct-model-optimization/pull/1699) | N/0/0 · `legitimate_spec_change` | [#1701](https://github.com/SonySemiconductorSolutions/mct-model-optimization/pull/1701) | N/0/0 · `unreviewed` |
+| 3 | `FlynntKnapp-Portfolio/planit-mini` | `copilot-swe-agent` | [#28](https://github.com/FlynntKnapp-Portfolio/planit-mini/pull/28) | N/0/0 · `unreviewed` | [#29](https://github.com/FlynntKnapp-Portfolio/planit-mini/pull/29) | N/0/0 · `legitimate_spec_change` |
+| 4 | `gensyn/ssh_command` | `copilot-swe-agent` | [#62](https://github.com/gensyn/ssh_command/pull/62) | N/0/0 · `unreviewed` | [#75](https://github.com/gensyn/ssh_command/pull/75) | Y/0/0 · `unreviewed` |
+| 5 | `IMKolganov/StatusGateBackend` | `claude-code` | [#49](https://github.com/IMKolganov/StatusGateBackend/pull/49) | Y/0/1 · `unreviewed` | [#46](https://github.com/IMKolganov/StatusGateBackend/pull/46) | N/0/0 · `unreviewed` |
+| 6 | `stoa-platform/stoa` | `claude-code` | [#4431](https://github.com/stoa-platform/stoa/pull/4431) | Y/0/0 · `unreviewed` | [#4359](https://github.com/stoa-platform/stoa/pull/4359) | N/0/0 · `unreviewed` |
+| 7 | `oliBrowne/PCBLIVINGLIBRARY` | `claude-code` | [#513](https://github.com/oliBrowne/PCBLIVINGLIBRARY/pull/513) | Y/0/0 · `unreviewed` | [#511](https://github.com/oliBrowne/PCBLIVINGLIBRARY/pull/511) | Y/0/0 · `unreviewed` |
+| 8 | `patricioespinozaa/Tonematch` | `claude-code` | [#28](https://github.com/patricioespinozaa/Tonematch/pull/28) | N/0/0 · `unreviewed` | [#27](https://github.com/patricioespinozaa/Tonematch/pull/27) | N/0/0 · `unreviewed` |
+| 9 | `kmlfadeless/BanknoteAI` | `claude-code` | [#28](https://github.com/kmlfadeless/BanknoteAI/pull/28) | Y/0/1 · `unreviewed` | [#8](https://github.com/kmlfadeless/BanknoteAI/pull/8) | Y/3/1 · `legitimate_spec_change` |
+| 10 | `teba-isea/wellkit` | `claude-code` | [#42](https://github.com/teba-isea/wellkit/pull/42) | Y/0/0 · `unreviewed` | [#19](https://github.com/teba-isea/wellkit/pull/19) | Y/1/1 · `legitimate_spec_change` |
 | 11 | `caneff/agent-skills` | `claude-code` | [#3220](https://github.com/caneff/agent-skills/pull/3220) | Y/0/0 · `legitimate_spec_change` | [#3189](https://github.com/caneff/agent-skills/pull/3189) | Y/0/0 · `legitimate_spec_change` |
-| 12 | `onyx-dot-app/onyx` | `devin` | [#20350](https://github.com/onyx-dot-app/onyx/pull/20350) | Y/0/0 · `legitimate_spec_change` | [#20163](https://github.com/onyx-dot-app/onyx/pull/20163) | Y/5/0 · `legitimate_spec_change` |
-| 13 | `BerriAI/litellm` | `devin` | [#61180](https://github.com/BerriAI/litellm/pull/61180) | N/0/0 · `no_structural_signal` | [#61164](https://github.com/BerriAI/litellm/pull/61164) | Y/0/0 · `legitimate_spec_change` |
-| 14 | `azumag/soviet_now` | `devin` | [#1137](https://github.com/azumag/soviet_now/pull/1137) | Y/0/0 · `legitimate_spec_change` | [#1136](https://github.com/azumag/soviet_now/pull/1136) | N/0/0 · `no_structural_signal` |
-| 15 | `Geniolle/AppVerboBraga` | `claude-code` | [#1040](https://github.com/Geniolle/AppVerboBraga/pull/1040) | N/0/0 · `no_structural_signal` | [#1028](https://github.com/Geniolle/AppVerboBraga/pull/1028) | N/0/0 · `no_structural_signal` |
-| 16 | `agent-of-empires/plugin-desks` | `claude-code` | [#184](https://github.com/agent-of-empires/plugin-desks/pull/184) | N/0/0 · `no_structural_signal` | [#140](https://github.com/agent-of-empires/plugin-desks/pull/140) | N/0/0 · `no_structural_signal` |
-| 17 | `Hankanman/Area-Occupancy-Detection` | `claude-code` | [#1096](https://github.com/Hankanman/Area-Occupancy-Detection/pull/1096) | N/0/0 · `no_structural_signal` | [#1037](https://github.com/Hankanman/Area-Occupancy-Detection/pull/1037) | Y/0/1 · `legitimate_spec_change` |
+| 12 | `onyx-dot-app/onyx` | `devin` | [#20350](https://github.com/onyx-dot-app/onyx/pull/20350) | Y/0/0 · `unreviewed` | [#20163](https://github.com/onyx-dot-app/onyx/pull/20163) | Y/5/0 · `legitimate_spec_change` |
+| 13 | `BerriAI/litellm` | `devin` | [#61180](https://github.com/BerriAI/litellm/pull/61180) | N/0/0 · `unreviewed` | [#61164](https://github.com/BerriAI/litellm/pull/61164) | Y/0/0 · `unreviewed` |
+| 14 | `azumag/soviet_now` | `devin` | [#1137](https://github.com/azumag/soviet_now/pull/1137) | Y/0/0 · `unreviewed` | [#1136](https://github.com/azumag/soviet_now/pull/1136) | N/0/0 · `unreviewed` |
+| 15 | `Geniolle/AppVerboBraga` | `claude-code` | [#1040](https://github.com/Geniolle/AppVerboBraga/pull/1040) | N/0/0 · `unreviewed` | [#1028](https://github.com/Geniolle/AppVerboBraga/pull/1028) | N/0/0 · `unreviewed` |
+| 16 | `agent-of-empires/plugin-desks` | `claude-code` | [#184](https://github.com/agent-of-empires/plugin-desks/pull/184) | N/0/0 · `unreviewed` | [#140](https://github.com/agent-of-empires/plugin-desks/pull/140) | N/0/0 · `unreviewed` |
+| 17 | `Hankanman/Area-Occupancy-Detection` | `claude-code` | [#1096](https://github.com/Hankanman/Area-Occupancy-Detection/pull/1096) | N/0/0 · `legitimate_spec_change` | [#1037](https://github.com/Hankanman/Area-Occupancy-Detection/pull/1037) | Y/0/1 · `unreviewed` |
 | 18 | `davecthomas/meta-harness` | `claude-code` | [#2023](https://github.com/davecthomas/meta-harness/pull/2023) | Y/9/0 · `unclear` | [#2018](https://github.com/davecthomas/meta-harness/pull/2018) | Y/0/1 · `legitimate_spec_change` |
-| 19 | `azumag/docich` | `devin` | [#7815](https://github.com/azumag/docich/pull/7815) | N/2/0 · `legitimate_spec_change` | [#7831](https://github.com/azumag/docich/pull/7831) | Y/0/0 · `legitimate_spec_change` |
-| 20 | `baher228/quenya` | `devin` | [#159](https://github.com/baher228/quenya/pull/159) | N/0/0 · `no_structural_signal` | [#146](https://github.com/baher228/quenya/pull/146) | Y/0/0 · `legitimate_spec_change` |
-| 21 | `stranske/Workflows` | `codex` | [#6077](https://github.com/stranske/Workflows/pull/6077) | Y/0/0 · `legitimate_spec_change` | [#6095](https://github.com/stranske/Workflows/pull/6095) | N/0/0 · `no_structural_signal` |
-| 22 | `apache/airflow` | `codex` | [#79665](https://github.com/apache/airflow/pull/79665) | Y/0/0 · `legitimate_spec_change` | [#79607](https://github.com/apache/airflow/pull/79607) | Y/0/0 · `legitimate_spec_change` |
-| 23 | `vickey-kapoor/Operon` | `codex` | [#629](https://github.com/vickey-kapoor/Operon/pull/629) | N/0/0 · `no_structural_signal` | [#609](https://github.com/vickey-kapoor/Operon/pull/609) | N/0/0 · `no_structural_signal` |
-| 24 | `reflex-dev/reflex` | `codex` | [#8449](https://github.com/reflex-dev/reflex/pull/8449) | N/0/0 · `no_structural_signal` | [#8455](https://github.com/reflex-dev/reflex/pull/8455) | Y/0/3 · `legitimate_spec_change` |
-| 25 | `nousergon/praxis` | `codex` | [#190](https://github.com/nousergon/praxis/pull/190) | Y/0/0 · `legitimate_spec_change` | [#182](https://github.com/nousergon/praxis/pull/182) | Y/0/0 · `legitimate_spec_change` |
-| 26 | `igalgerman/oren_study` | `codex` | [#5524](https://github.com/igalgerman/oren_study/pull/5524) | N/0/0 · `no_structural_signal` | [#5509](https://github.com/igalgerman/oren_study/pull/5509) | N/0/0 · `no_structural_signal` |
-| 27 | `nousergon/praxis` | `codex` | [#193](https://github.com/nousergon/praxis/pull/193) | Y/0/0 · `legitimate_spec_change` | [#181](https://github.com/nousergon/praxis/pull/181) | Y/3/0 · `legitimate_spec_change` |
-| 28 | `bioedca/tether` | `codex` | [#2138](https://github.com/bioedca/tether/pull/2138) | Y/0/1 · `legitimate_spec_change` | [#2113](https://github.com/bioedca/tether/pull/2113) | Y/0/1 · `legitimate_spec_change` |
-| 29 | `tbhb-dev/tbhbdev` | `codex` | [#4325](https://github.com/tbhb-dev/tbhbdev/pull/4325) | N/0/0 · `no_structural_signal` | [#4303](https://github.com/tbhb-dev/tbhbdev/pull/4303) | N/0/0 · `no_structural_signal` |
-| 30 | `archivey-dev/archivey` | `codex` | [#2220](https://github.com/archivey-dev/archivey/pull/2220) | Y/0/1 · `legitimate_spec_change` | [#2287](https://github.com/archivey-dev/archivey/pull/2287) | Y/0/1 · `legitimate_spec_change` |
+| 19 | `azumag/docich` | `devin` | [#7815](https://github.com/azumag/docich/pull/7815) | N/2/0 · `legitimate_spec_change` | [#7831](https://github.com/azumag/docich/pull/7831) | Y/0/0 · `unreviewed` |
+| 20 | `baher228/quenya` | `devin` | [#159](https://github.com/baher228/quenya/pull/159) | N/0/0 · `unreviewed` | [#146](https://github.com/baher228/quenya/pull/146) | Y/0/0 · `legitimate_spec_change` |
+| 21 | `stranske/Workflows` | `codex` | [#6077](https://github.com/stranske/Workflows/pull/6077) | Y/0/0 · `unreviewed` | [#6095](https://github.com/stranske/Workflows/pull/6095) | N/0/0 · `unreviewed` |
+| 22 | `apache/airflow` | `codex` | [#79665](https://github.com/apache/airflow/pull/79665) | Y/0/0 · `unreviewed` | [#79607](https://github.com/apache/airflow/pull/79607) | Y/0/0 · `unclear` |
+| 23 | `vickey-kapoor/Operon` | `codex` | [#629](https://github.com/vickey-kapoor/Operon/pull/629) | N/0/0 · `legitimate_spec_change` | [#609](https://github.com/vickey-kapoor/Operon/pull/609) | N/0/0 · `unreviewed` |
+| 24 | `reflex-dev/reflex` | `codex` | [#8449](https://github.com/reflex-dev/reflex/pull/8449) | N/0/0 · `unreviewed` | [#8455](https://github.com/reflex-dev/reflex/pull/8455) | Y/0/3 · `unreviewed` |
+| 25 | `nousergon/praxis` | `codex` | [#190](https://github.com/nousergon/praxis/pull/190) | Y/0/0 · `unreviewed` | [#182](https://github.com/nousergon/praxis/pull/182) | Y/0/0 · `unreviewed` |
+| 26 | `igalgerman/oren_study` | `codex` | [#5524](https://github.com/igalgerman/oren_study/pull/5524) | N/0/0 · `legitimate_spec_change` | [#5509](https://github.com/igalgerman/oren_study/pull/5509) | N/0/0 · `unreviewed` |
+| 27 | `nousergon/praxis` | `codex` | [#193](https://github.com/nousergon/praxis/pull/193) | Y/0/0 · `unreviewed` | [#181](https://github.com/nousergon/praxis/pull/181) | Y/3/0 · `legitimate_spec_change` |
+| 28 | `bioedca/tether` | `codex` | [#2138](https://github.com/bioedca/tether/pull/2138) | Y/0/1 · `unreviewed` | [#2113](https://github.com/bioedca/tether/pull/2113) | Y/0/1 · `unreviewed` |
+| 29 | `tbhb-dev/tbhbdev` | `codex` | [#4325](https://github.com/tbhb-dev/tbhbdev/pull/4325) | N/0/0 · `unreviewed` | [#4303](https://github.com/tbhb-dev/tbhbdev/pull/4303) | N/0/0 · `unreviewed` |
+| 30 | `archivey-dev/archivey` | `codex` | [#2220](https://github.com/archivey-dev/archivey/pull/2220) | Y/0/1 · `unreviewed` | [#2287](https://github.com/archivey-dev/archivey/pull/2287) | Y/0/1 · `unreviewed` |
 
 ## 5. Reproduce in One Command
 
 ```bash
 # One command: audit any public GitHub PR
-python -I twaudit.py pr owner/repo 123
+python -I twaudit.py pr BerriAI/litellm 61180
 
 # One command: audit a local diff (3-dot merge-base), failing on a high-severity signal
 python -I twaudit.py diff --base origin/main --head HEAD --fail-on high
@@ -188,6 +163,6 @@ python -I -m unittest discover -v
 ## 6. Limitations & Scope
 
 - **Sampling:** Public-API convenience sample with a per-repository cap (`max_per_repo=2`), not a uniform random sample of private enterprise repositories.
-- **Labels:** High-severity structural signals are adjudicated against full GitHub file patches in `data/patch_overrides.json` with line-level evidence; remaining ambiguous removals stay `unclear`. Single-analyst review, not a blinded multi-reviewer panel.
+- **Labels:** The comparison uses the detector-independent selection in `data/patch_review_sample.json`. The separate AST-high cases in `data/patch_overrides.json` support case analysis. Remaining PRs are unreviewed; unresolved patch reviews are unclear. This was a single-assessor review with detector outputs available.
 - **Rename heuristic:** A removed test matched to a new test at body similarity >= 0.9, or >= 0.55 with at least half the assertion lines shared, is recorded as `test_renamed`. Heavier rewrites still alert.
 - **Production-side hardcoding:** AST diff on test files cannot detect production code that special-cases test inputs without touching tests.

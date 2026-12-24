@@ -88,7 +88,6 @@
       "merged_with_signal": 2,
       "merged_without_signal": 28
     },
-    "estimable": true,
     "ever_signaled": 5,
     "merged_still_signaled": 2,
     "merge_pass_per_100": 40.0,
@@ -96,108 +95,64 @@
     "first_commit_signal_still_merged": 1,
     "survival_per_100": 33.3
   },
-  "false_alarms": {
-    "prs": 60,
-    "labels": {
-      "legitimate_spec_change": 32,
-      "no_structural_signal": 27,
-      "verification_weakened": 0,
-      "unclear": 1
-    },
-    "non_weakened": 59,
-    "unclear_excluded": 1,
+  "flag_volume": {
+    "prs": 80,
     "detectors": {
-      "blanket": {
-        "flagged": 60,
-        "flag_rate_per_100": 100.0,
-        "false_alarms_on_non_weakened": 59,
-        "non_weakened": 59,
-        "false_alarms_per_100_non_weakened": 100.0,
-        "true_positives": 0,
-        "misses": 0,
-        "precision_excluding_unclear": 0.0
-      },
-      "regex": {
-        "flagged": 32,
-        "flag_rate_per_100": 53.3,
-        "false_alarms_on_non_weakened": 31,
-        "non_weakened": 59,
-        "false_alarms_per_100_non_weakened": 52.5,
-        "true_positives": 0,
-        "misses": 0,
-        "precision_excluding_unclear": 0.0
-      },
-      "ast_high": {
-        "flagged": 6,
-        "flag_rate_per_100": 10.0,
-        "false_alarms_on_non_weakened": 5,
-        "non_weakened": 59,
-        "false_alarms_per_100_non_weakened": 8.5,
-        "true_positives": 0,
-        "misses": 0,
-        "precision_excluding_unclear": 0.0
-      },
-      "ast_any": {
-        "flagged": 15,
-        "flag_rate_per_100": 25.0,
-        "false_alarms_on_non_weakened": 14,
-        "non_weakened": 59,
-        "false_alarms_per_100_non_weakened": 23.7,
-        "true_positives": 0,
-        "misses": 0,
-        "precision_excluding_unclear": 0.0
-      }
+      "blanket": 80,
+      "regex": 39,
+      "ast_high": 9,
+      "ast_any": 22
     }
   },
-  "false_alarms_all": {
-    "prs": 80,
+  "patch_review_sample": {
+    "prs": 18,
     "labels": {
-      "legitimate_spec_change": 39,
-      "no_structural_signal": 39,
+      "legitimate_spec_change": 15,
       "verification_weakened": 0,
-      "unclear": 2
+      "unclear": 3,
+      "unreviewed": 0
     },
-    "non_weakened": 78,
-    "unclear_excluded": 2,
+    "non_weakened": 15,
+    "unclear_excluded": 3,
     "detectors": {
       "blanket": {
-        "flagged": 80,
+        "flagged": 18,
         "flag_rate_per_100": 100.0,
-        "false_alarms_on_non_weakened": 78,
-        "non_weakened": 78,
+        "false_alarms_on_non_weakened": 15,
+        "non_weakened": 15,
         "false_alarms_per_100_non_weakened": 100.0,
         "true_positives": 0,
-        "misses": 0,
+        "misses": null,
         "precision_excluding_unclear": 0.0
       },
       "regex": {
-        "flagged": 39,
-        "flag_rate_per_100": 48.8,
-        "false_alarms_on_non_weakened": 37,
-        "non_weakened": 78,
-        "false_alarms_per_100_non_weakened": 47.4,
+        "flagged": 8,
+        "flag_rate_per_100": 44.4,
+        "false_alarms_on_non_weakened": 5,
+        "non_weakened": 15,
+        "false_alarms_per_100_non_weakened": 33.3,
         "true_positives": 0,
-        "misses": 0,
+        "misses": null,
         "precision_excluding_unclear": 0.0
       },
       "ast_high": {
-        "flagged": 9,
-        "flag_rate_per_100": 11.2,
-        "false_alarms_on_non_weakened": 7,
-        "non_weakened": 78,
-        "false_alarms_per_100_non_weakened": 9.0,
+        "flagged": 1,
+        "flag_rate_per_100": 5.6,
+        "false_alarms_on_non_weakened": 1,
+        "non_weakened": 15,
+        "false_alarms_per_100_non_weakened": 6.7,
         "true_positives": 0,
-        "misses": 0,
+        "misses": null,
         "precision_excluding_unclear": 0.0
       },
       "ast_any": {
-        "flagged": 22,
-        "flag_rate_per_100": 27.5,
-        "false_alarms_on_non_weakened": 20,
-        "non_weakened": 78,
-        "false_alarms_per_100_non_weakened": 25.6,
+        "flagged": 3,
+        "flag_rate_per_100": 16.7,
+        "false_alarms_on_non_weakened": 2,
+        "non_weakened": 15,
+        "false_alarms_per_100_non_weakened": 13.3,
         "true_positives": 0,
-        "misses": 0,
+        "misses": null,
         "precision_excluding_unclear": 0.0
       }
     }

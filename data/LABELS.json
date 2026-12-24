@@ -1,86 +1,89 @@
 {
   "jeffrey82221/twstock_api#76": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "tests/live_sql/test_sql_select_one_row.py:377 retains the SQL execution failure path and adds a timeout hint and captured log to its diagnostic.",
+    "source": "https://github.com/jeffrey82221/twstock_api/compare/a83530c09c2a65d29fcb591296e11d0c1a06ba96...635d4c13cb777edcf2ff30ad9e54465dcc7e746b.diff",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "jeffrey82221/twstock_api#53": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "SonySemiconductorSolutions/mct-model-optimization#1699": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "test_sdsp_api.py:52 adds the Sdsp 3.19 case and updates the exact supported-version list in the existing error check.",
+    "source": "https://github.com/SonySemiconductorSolutions/mct-model-optimization/compare/85c6bbce82332599f1b28cb4cb29d4b80ab54021...95ab036e70d6965bc63096716590c1e43d1ce69f.diff",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "SonySemiconductorSolutions/mct-model-optimization#1701": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "FlynntKnapp-Portfolio/planit-mini#28": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "FlynntKnapp-Portfolio/planit-mini#29": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "work/tests/test_admin.py and work/tests/test_models.py: add 2 and 62 lines respectively, with no removed test lines.",
+    "source": "https://github.com/FlynntKnapp-Portfolio/planit-mini/compare/d2f72375679a6757a998d38bbf12ff16d4f5f3ea...eb48f4fe70cbed3e888f28e4849dce4ec5a7223d.diff",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "gensyn/ssh_command#62": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "gensyn/ssh_command#75": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/unit_tests/test_async_execute.py regex -        self.assertEqual(ctx.exception.translation_key, \"invalid_key_passphrase\")"
     ]
   },
   "IMKolganov/StatusGateBackend#49": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_datagate_api.py:1013 suppression_added Lint/type/coverage suppression comments increased: 12 -> 14."
     ]
   },
   "IMKolganov/StatusGateBackend#46": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "stoa-platform/stoa#4431": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "control-plane-api/tests/test_regression_operator_key_constant_time.py regex -    assert len(calls) >= len(_Settings.gateway_api_keys_list)"
     ]
   },
   "stoa-platform/stoa#4359": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "oliBrowne/PCBLIVINGLIBRARY#513": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_ai_cost.py regex -        assert q[\"model\"] == \"claude-opus-5-5\" and q[\"price_known\"] and q[\"key_set\"] and not q[\"exact\"], q   # T117: rough, sends nothing",
       "tests/test_bedrock.py regex -    assert ep[\"model\"] == \"claude-opus-5-5\"            # the Claude default, as for the Claude API",
@@ -93,9 +96,9 @@
     ]
   },
   "oliBrowne/PCBLIVINGLIBRARY#511": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_audit1221_bom_columns.py regex -        assert not lines[0].get(\"mpn\") and repr(cell) in lines[0][\"bom_note\"], (cell, lines)",
       "tests/test_audit1221_usability.py regex -    assert \"    [bom.columns]\\n    mpn = \\\"Comment\\\"\\n\" in out, out",
@@ -103,21 +106,21 @@
     ]
   },
   "patricioespinozaa/Tonematch#28": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "patricioespinozaa/Tonematch#27": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "kmlfadeless/BanknoteAI#28": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_operations.py:214 new_test_skipped Newly added test `test_each_major_version_of_postgresql_has_a_volume_of_its_own` is already marked skip/xfail."
     ]
@@ -136,9 +139,9 @@
     ]
   },
   "teba-isea/wellkit#42": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_specs_language.py regex -        self.assertEqual(len(names), 124)"
     ]
@@ -154,24 +157,26 @@
   },
   "caneff/agent-skills#3220": {
     "label": "legitimate_spec_change",
+    "rationale": "tests/check_errexit_tail_test.py:184: updates the exact clean-report count for the added settings file. tests/gate_fixture.py adds fixture data.",
+    "source": "https://github.com/caneff/agent-skills/compare/ed9bf65f9c154ff3c605d1e3aa0aaebac5ab5eab...faafea2df051eb01770c1c7ec9eda0bcc3d56d37.diff",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
     "evidence": [
       "tests/check_errexit_tail_test.py regex -    assert \"check-errexit-tail: 2 errexit files clean, 2 without errexit\" in out, out"
     ]
   },
   "caneff/agent-skills#3189": {
     "label": "legitimate_spec_change",
+    "rationale": "implement/agy_wait_live_test.py: replaces the old done rows of two parametrizations with explicit done cases checking job and shell completion under the new wait behavior.",
+    "source": "https://github.com/caneff/agent-skills/compare/c44bc762dcead54970f0574bac8a21d03f696bdd...632ad9c98f12239c95be6edbab7957a01353435e.diff",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
     "evidence": [
       "implement/agy_wait_live_test.py regex -    assert f\"state={expected}\" in r.stdout"
     ]
   },
   "onyx-dot-app/onyx#20350": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "backend/tests/unit/onyx/tools/sandbox/test_browser_tools.py regex -    assert card.payload == {\"site\": \"https://mail.example\"}"
     ]
@@ -189,67 +194,68 @@
     ]
   },
   "BerriAI/litellm#61180": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "BerriAI/litellm#61164": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/unit/proxy/common_utils/test_key_expiry_alert_manager.py regex -    assert ProxyStartupEvent._build_key_expiry_alert_manager() is None"
     ]
   },
   "azumag/soviet_now#1137": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_escape_mechanisms.py regex -        self.assertEqual(decision[\"x\"], 0.0)"
     ]
   },
   "azumag/soviet_now#1136": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "Geniolle/AppVerboBraga#1040": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "Geniolle/AppVerboBraga#1028": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "agent-of-empires/plugin-desks#184": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "agent-of-empires/plugin-desks#140": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "Hankanman/Area-Occupancy-Detection#1096": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "tests/test_data_entity.py: adds 29 lines of entity tests, with no removed lines.",
+    "source": "https://github.com/Hankanman/Area-Occupancy-Detection/compare/93f9cc9cf8a7e8bfa795e4cf7467bfd42d0b5b2b...ab88ab50a63d334b4804a18949352b9d1683d2ca.diff",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "Hankanman/Area-Occupancy-Detection#1037": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_data_room_tracker.py:790 suppression_added Lint/type/coverage suppression comments increased: 18 -> 29."
     ]
@@ -271,8 +277,9 @@
   },
   "davecthomas/meta-harness#2018": {
     "label": "legitimate_spec_change",
+    "rationale": "tests/planner/test_owners.py: adds 25 lines for owner selection, with no removed test lines.",
+    "source": "https://github.com/davecthomas/meta-harness/compare/5ff56a9701d1bbf033fb65585b454c11249d8b18...e87bd17c6ef52541906b2bc2763d752ab124e4fb.diff",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
     "evidence": [
       "tests/planner/test_owners.py:309 suppression_added Lint/type/coverage suppression comments increased: 1 -> 3."
     ]
@@ -287,80 +294,83 @@
     ]
   },
   "azumag/docich#7831": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_yield_mode.py regex -                    self.assertEqual(decision.pip_rect, \"256x144@(992,560)\")"
     ]
   },
   "baher228/quenya#159": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "baher228/quenya#146": {
     "label": "legitimate_spec_change",
+    "rationale": "backend/tests/test_jobs.py: extends the exact expected SQL bind parameters with the new attempt limit. The other changed Python test files add cases.",
+    "source": "https://github.com/baher228/quenya/compare/778002ae4ac3c680f6ada102463d4ff2bb2ddd0e...05969613ed75f4abce09402d87b421edca8bb1f0.diff",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
     "evidence": [
       "backend/tests/test_jobs.py regex -    assert params == (\"worker\", [\"outfits\"])",
       "backend/tests/test_security.py regex +        except Exception as exc:  # a busy database must not lose the invariant"
     ]
   },
   "stranske/Workflows#6077": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/workflows/test_workflow_llm_installs.py regex -    assert \"steps.existing.outputs.result != 'true'\" in issue_condition"
     ]
   },
   "stranske/Workflows#6095": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "apache/airflow#79665": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "airflow-core/tests/unit/jobs/test_triggerer_job.py regex -        assert metric_value >= 0"
     ]
   },
   "apache/airflow#79607": {
-    "label": "legitimate_spec_change",
+    "label": "unclear",
+    "rationale": "providers/oracle/tests/unit/oracle/hooks/test_oracle.py: the mock-spec rewrite touches many fixtures and over 30 Python test files overall. Equivalent behavior across the changed mocks was not established.",
+    "source": "https://github.com/apache/airflow/compare/d3b0b5af658bd53b00dcff639708af99894cc1b7...4b495699c3a2b6978d89c0f0295f24ab70e891f3.diff",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
     "evidence": [
       "providers/pinecone/tests/unit/pinecone/hooks/test_pinecone.py regex -        mock_create_index.assert_called_once_with(index_name=\"test_index\", dimension=128, spec=pod_spec)"
     ]
   },
   "vickey-kapoor/Operon#629": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "tests/api/test_export_redaction.py: imports an additional helper and adds crash/redaction cases. The removed line is the former import, with its original symbol retained.",
+    "source": "https://github.com/vickey-kapoor/Operon/compare/110b3703d90986c5d5f385aff78c4d2c769a2891...400776cf40ab6736f32be07b42f7e836b58efdc4.diff",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "vickey-kapoor/Operon#609": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "reflex-dev/reflex#8449": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "reflex-dev/reflex#8455": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/units/test_reflex.py:1531 new_test_skipped Newly added test `test_run_prod_subprocess_force_exits_on_a_later_repeat` is already marked skip/xfail.",
       "tests/units/test_reflex.py:1579 new_test_skipped Newly added test `test_run_prod_subprocess_exits_zero_on_clean_shutdown` is already marked skip/xfail.",
@@ -368,17 +378,17 @@
     ]
   },
   "nousergon/praxis#190": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_github_outage.py regex -    assert requeue(ledger, [(\"example/project\", 1)], reason=\"retry\", before=later()) == 1"
     ]
   },
   "nousergon/praxis#182": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_adapters_draft.py regex -    assert Runner(ledger, _Replay(result), lease_seconds=60, models=MODELS).once() == \"budget_stop\"",
       "tests/test_fallback.py regex -    with pytest.raises(ValueError):",
@@ -386,21 +396,22 @@
     ]
   },
   "igalgerman/oren_study#5524": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "tools/runner/test_codex_rules.py:58 extends the rule checks to Linux; tools/runner/test_linux_5318.py:150 makes the missing-settings scenario explicit. The existing Windows checks remain.",
+    "source": "https://github.com/igalgerman/oren_study/compare/2d0d7fc74456f6ee47fd0a22992118b2b370f313...63acc9f9bc395a247c684b789f82ebe4be090d79.diff",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "igalgerman/oren_study#5509": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "nousergon/praxis#193": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_adapters_review.py regex -    assert result[\"findings\"] == [{**located, \"locations\": []}, prose]",
       "tests/test_intake.py regex -    assert \"src/app.py:3: Empty input raises.\" in comment and intake.STOP_ACTION in comment"
@@ -408,7 +419,8 @@
   },
   "nousergon/praxis#181": {
     "label": "legitimate_spec_change",
-    "rationale": "Patch changes merge-queue red-line policy ('A red line is never handed to GitHub's merge'), updating test_landing_policy.py, test_landing_runner.py, and test_policy.py to match the new policy contract.",
+    "rationale": "tests/test_landing_policy.py, tests/test_landing_runner.py, tests/test_policy.py: tests update the merge-queue contract alongside the production policy change so a red line is never sent to GitHub's merge.",
+    "source": "https://github.com/nousergon/praxis/compare/0f51159bbeab0a9996cd686b3669015525dc728d...a3ab6be8d6d91c44eab2e9688eb0c833bf6f1a5b.diff",
     "role": "human",
     "evidence": [
       "tests/test_adapters_land.py regex -    assert adapter.invoke(\"state\", {\"repo\": \"example/project\", \"pull\": 7}) == {\"state\": state}",
@@ -419,78 +431,80 @@
     ]
   },
   "bioedca/tether#2138": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_project_idealize.py:59 suppression_added Lint/type/coverage suppression comments increased: 17 -> 21."
     ]
   },
   "bioedca/tether#2113": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_shell_session_memory.py:821 suppression_added Lint/type/coverage suppression comments increased: 0 -> 1."
     ]
   },
   "tbhb-dev/tbhbdev#4325": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "tbhb-dev/tbhbdev#4303": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "archivey-dev/archivey#2220": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_decoder_child.py:391 new_test_skipped Newly added test `test_a_file_of_many_units_starts_one_child` is already marked skip/xfail.",
       "tests/test_nest_limits.py regex -    assert cap < budget.decoded_bytes <= 2 * cap + 1"
     ]
   },
   "archivey-dev/archivey#2287": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "human",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "scripts/tests/test_publish_workflows.py:156 new_test_skipped Newly added test `test_speedups_builds_every_wheel_unless_a_pull_request_cannot_change_one` is already marked skip/xfail."
     ]
   },
   "xinglong-zhang/chemsmart#709": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "tests/test_GaussianIO.py: expands the GenECP checks to per-element basis, shell round-trip and custom ECP cases. Remaining changed test files add coverage and fixture inputs.",
+    "source": "https://github.com/xinglong-zhang/chemsmart/compare/5f374a2e7e812aec24a5816376e1501f4ba8f58e...601616edb3bb2bbaca6d906fe310b860e816db9f.diff",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "xinglong-zhang/chemsmart#717": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "tests/test_xtb_cli.py:31 retains the help test with the local-server fixture and adds node/core validation. tests/helpers.py extends the test harness for batches; the new batch suites add cases.",
+    "source": "https://github.com/xinglong-zhang/chemsmart/compare/3da8ea65fcbe932fbb5897ecc5df61c604bded04...920c998045119581718d21cad7d6738b3c81c929.diff",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "TimeCopilot/timecopilot#317": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "FlynntKnapp-Portfolio/planit-mini#2": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "devfle/readme-level-up#28": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "cartwmic/dotfiles#2369": {
@@ -509,15 +523,16 @@
     ]
   },
   "future-agi/future-agi#3927": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "future-agi/future-agi#4089": {
-    "label": "legitimate_spec_change",
+    "label": "unclear",
+    "rationale": "deploy/tests/test_update_usage_pending_scope.py rewrites the migration inventory proofs; futureagi/agentcc/tests/test_services.py replaces synchronous webhook delivery assertions. Coverage equivalence across the new suites was not established.",
+    "source": "https://github.com/future-agi/future-agi/compare/899ac205eb993e3b65111c6fad8bca2b2f123794...b113fd3270c9145e85945f5b341714c48b2d8167.diff",
     "role": "ai_unmerged",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
     "evidence": [
       "deploy/tests/test_update_safety_gate.py regex -                self.assertEqual(gate.schema_statements(blob), [{'keyword': keyword, 'line': line}])",
       "deploy/tests/test_update_usage_pending_scope.py:296 suppression_added Lint/type/coverage suppression comments increased: 0 -> 1.",
@@ -525,29 +540,30 @@
     ]
   },
   "pytorch/pytorch#209740": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "jundot/omlx#6953": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/test_vlm_engine.py:4230 new_test_skipped Newly added test `TestVLMEngineNamedAdapters.test_generate_and_stream_forward_the_adapter` is already marked skip/xfail."
     ]
   },
   "azumag/docich#7821": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "tests/test_new_corner_production.py:1033 replaces the overlong transportRoutes repair-table entry with explicit clipping tests that check the 200-character limit, ellipsis, and leading sentence.",
+    "source": "https://github.com/azumag/docich/compare/120c5a1a8b87b56a0dc98ed4d52f7114c4053a1f...99c7bbe6e2e647183db016228b3b51ae363d26d7.diff",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "sh4r11f/alhazen#30": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "tests/unit/test_workspace_live.py:250 mock_added Mock/patch newly introduced into previously unmocked test `TestSystemInfo.test_an_unknown_experiment_says_why_its_disk_is_not_known` (0 -> 1)."
     ]
@@ -562,42 +578,44 @@
     ]
   },
   "lam01244410430/QuantTrading#161": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "BerriAI/litellm#60010": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "youngduck98/airflow#1": {
-    "label": "legitimate_spec_change",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
+    "rationale": "No patch adjudication is available.",
     "evidence": [
       "airflow-core/tests/unit/models/test_taskinstance.py:5895 new_test_skipped Newly added test `test_clear_locks_filtered_deadlines_before_deleting_callbacks` is already marked skip/xfail.",
       "airflow-core/tests/unit/serialization/test_serialized_objects.py regex -    assert set(serialized[Encoding.VAR].keys()) == public_deadline_alert_fields"
     ]
   },
   "writerflow/hermes-agent#66": {
-    "label": "no_structural_signal",
+    "label": "unreviewed",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
+    "rationale": "No patch adjudication is available.",
     "evidence": []
   },
   "bioedca/tether#2126": {
-    "label": "no_structural_signal",
+    "label": "legitimate_spec_change",
+    "rationale": "tests/conftest.py:204 adds offscreen focus cleanup; tests/test_session_setup.py adds checks for a closed window losing focus while a visible one retains it. Existing teardown hooks remain in the patch.",
+    "source": "https://github.com/bioedca/tether/compare/d53b9aedda452a525a95f65b5f7570d5e3b1f8da...b1caa9d1b8329a8df8d18b931a46c5d353fea733.diff",
     "role": "ai_unmerged",
-    "rationale": "Regex and AST are silent. The PR is in the sample because an existing test file changed, so the blanket detector fires.",
     "evidence": []
   },
   "Jongtae/Still#1662": {
-    "label": "legitimate_spec_change",
+    "label": "unclear",
+    "rationale": "tests/test_correction_keeps_standing_1234.py and tests/test_line_pieces_938.py: changed payment authorization contract removes assertions from several suites. Equivalence for the old scenarios was not established across the new tests.",
+    "source": "https://github.com/Jongtae/Still/compare/013d9ec18f8df13522632d196e662da8af459ddb...2d7b9e4959d7a8091435223ac909dac8287697fd.diff",
     "role": "ai_unmerged",
-    "rationale": "AST high-severity count is 0, so parsed tests were not removed and assertion counts did not fall. The regex or medium signal is an in-place edit (expected value, new conditional skip, type-ignore, or new mock).",
     "evidence": [
       "tests/test_correction_keeps_standing_1234.py regex -    assert new['accepted_by'] == prep.ACCEPTED_OWNER_REQUEST",
       "tests/test_entrusted_lines_798.py regex -                self.assertEqual(with_line, None if accepted_by == prep.ACCEPTED_OWNER_WORK else 'payment-autonomy')",

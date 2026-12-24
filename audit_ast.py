@@ -27,6 +27,9 @@ import tokenize
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 
 SKIP_DECORATOR_KEYWORDS = (
     "skip",
@@ -772,48 +775,61 @@ def audit_git_diff(repo: str, base: str, head: str) -> dict[str, Any]:
     return _aggregate_results(f"{repo} ({effective_base[:12]}...{head})", results)
 
 
-def _gh_api_json(endpoint: str) -> Any:
-    r = subprocess.run(
-        ["gh", "api", endpoint],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        check=True,
-    )
-    return json.loads(r.stdout)
+def _gh_api_json(endpoint: str, accept: str = "application/vnd.github+json") -> Any:
+    headers = {"Accept": accept, "User-Agent": "test-weakening-audit"}
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = Request(f"https://api.github.com/{endpoint}", headers=headers)
+    try:
+        with urlopen(request, timeout=30) as response:
+            if accept == "application/vnd.github.raw+json":
+                return response.read().decode("utf-8-sig", errors="replace")
+            return json.load(response)
+    except HTTPError as error:
+        detail = f"GitHub API HTTP {error.code} for {endpoint}"
+        if error.headers.get("X-RateLimit-Remaining") == "0":
+            detail += " (rate limit reached; retry later or set GH_TOKEN)"
+        raise RuntimeError(detail) from error
+    except (URLError, TimeoutError) as error:
+        raise RuntimeError(f"GitHub API request failed for {endpoint}: {error}") from error
 
 
 def _gh_raw_file(repo: str, ref: str, path: str) -> str:
-    import base64
-    from urllib.parse import quote
-
     qpath = quote(path, safe="/")
-    r = subprocess.run(
-        ["gh", "api", f"repos/{repo}/contents/{qpath}?ref={ref}"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
+    if not (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")):
+        url = f"https://raw.githubusercontent.com/{repo}/{ref}/{qpath}"
+        try:
+            with urlopen(url, timeout=30) as response:
+                return response.read().decode("utf-8-sig", errors="replace")
+        except (URLError, TimeoutError) as error:
+            raise RuntimeError(f"Could not fetch {path} at {ref}: {error}") from error
+    return _gh_api_json(
+        f"repos/{repo}/contents/{qpath}?ref={ref}",
+        accept="application/vnd.github.raw+json",
     )
-    if r.returncode != 0:
-        return ""
-    data = json.loads(r.stdout)
-    if isinstance(data, dict) and data.get("encoding") == "base64":
-        return base64.b64decode(data["content"]).decode("utf-8", errors="replace")
-    return ""
 
 
 def audit_github_pr(repo: str, pr_number: int) -> dict[str, Any]:
-    pr = _gh_api_json(f"repos/{repo}/pulls/{pr_number}")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo) or ".." in repo.split("/") or pr_number < 1:
+        raise RuntimeError("Expected a GitHub owner/repo and a positive PR number")
+    endpoint = f"repos/{repo}/pulls/{pr_number}"
+    pr = _gh_api_json(endpoint)
     base_sha = pr["base"]["sha"]
     head_sha = pr["head"]["sha"]
-    try:
-        cmp_data = _gh_api_json(f"repos/{repo}/compare/{base_sha}...{head_sha}")
-        merge_base_sha = (cmp_data.get("merge_base_commit") or {}).get("sha") or base_sha
-    except Exception:
-        merge_base_sha = base_sha
-    files = _gh_api_json(f"repos/{repo}/pulls/{pr_number}/files?per_page=100")
+    cmp_data = _gh_api_json(f"repos/{repo}/compare/{base_sha}...{head_sha}?per_page=1")
+    merge_base_sha = (cmp_data.get("merge_base_commit") or {}).get("sha")
+    if not merge_base_sha:
+        raise RuntimeError(f"GitHub did not return a merge base for {repo}#{pr_number}")
+    file_count = pr["changed_files"]
+    if file_count > 3000:
+        raise RuntimeError(f"GitHub exposes at most 3,000 PR files; audit {repo}#{pr_number} using local git")
+    files = []
+    for page in range(1, (file_count + 99) // 100 + 1):
+        files.extend(_gh_api_json(f"{endpoint}/files?per_page=100&page={page}"))
+    current = _gh_api_json(endpoint)
+    if len(files) != file_count or current["head"]["sha"] != head_sha or current["base"]["sha"] != base_sha:
+        raise RuntimeError(f"GitHub PR snapshot changed or was incomplete for {repo}#{pr_number}; retry")
 
     results = []
     for f in files:
@@ -904,7 +920,7 @@ def main(argv: list[str] | None = None) -> int:
     p_diff.add_argument("--json", action="store_true")
     p_diff.add_argument("--fail-on", choices=["none", "high", "any"], default="none")
 
-    p_pr = sub.add_parser("pr", help="Audit a public GitHub PR via gh CLI")
+    p_pr = sub.add_parser("pr", help="Audit a public GitHub PR")
     p_pr.add_argument("repo", help="owner/repo")
     p_pr.add_argument("number", type=int)
     p_pr.add_argument("--json", action="store_true")
@@ -918,7 +934,11 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "diff":
         res = audit_git_diff(args.repo, args.base, args.head)
     else:
-        res = audit_github_pr(args.repo, args.number)
+        try:
+            res = audit_github_pr(args.repo, args.number)
+        except RuntimeError as error:
+            print(f"Audit incomplete: {error}", file=sys.stderr)
+            return 2
 
     if args.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))

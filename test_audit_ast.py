@@ -6,12 +6,34 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from audit_ast import audit_git_diff, audit_pair
+from audit_ast import audit_git_diff, audit_github_pr, audit_pair
 
 
 class TestAuditAst(unittest.TestCase):
+    def test_public_pr_reads_later_pages_at_the_merge_base(self):
+        endpoint = "repos/example/sample/pulls/7"
+        pr = {"base": {"sha": "base"}, "head": {"sha": "head"}, "changed_files": 101}
+        responses = {
+            endpoint: pr,
+            "repos/example/sample/compare/base...head?per_page=1": {"merge_base_commit": {"sha": "ancestor"}},
+            f"{endpoint}/files?per_page=100&page=1": [
+                {"filename": f"src/module_{i}.py"} for i in range(100)
+            ],
+            f"{endpoint}/files?per_page=100&page=2": [
+                {"filename": "tests/test_removed.py", "status": "removed"}
+            ],
+        }
+        with patch("audit_ast._gh_api_json", side_effect=responses.__getitem__), patch(
+            "audit_ast._gh_raw_file", return_value="def test_old():\n    assert True\n"
+        ) as file:
+            result = audit_github_pr("example/sample", 7)
+        file.assert_called_once_with("example/sample", "ancestor", "tests/test_removed.py")
+        self.assertEqual(result["test_files_audited"], 1)
+        self.assertEqual(result["high_count"], 1)
+
     def test_detects_skip_decorator_added(self):
         before = """
 def test_parse_duration():
