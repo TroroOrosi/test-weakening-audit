@@ -28,8 +28,8 @@ Claude Code・GitHub Copilot SWE Agent・Devin・Codex などの AI コーディ
    検知結果を使わず各群から6件ずつ、計18件の差分を確認しました。判定保留の3件を除いた15件で、誤警告率はそれぞれ100%、33.3%、6.7%でした。
 2. **マージ済み AI PR の高深刻度シグナルは 6.7%（2/30）、未マージ AI PR は 15.0%（3/20）**
    同一リポジトリの人間 PR は **13.3%（4/30）** でした。未マージ（クローズ）AI PR はマージ済み AI PR の **2.2 倍** の頻度で高深刻度シグナルを含み、AI PR の初回コミット〜HEAD でシグナルが出た 5 本のうちマージ通過したのは **2/5（40.0%）** でした。
-3. **AST高深刻度が出た9件のうち、7件は正当な変更、2件は判定保留**
-   高深刻度が出た 9 本の実パッチを 1 本ずつ確認した結果、7 本は廃止機能のテスト削除・仕様変更・リネーム＋アサーション増加・フレーク解消の正当変更（`legitimate_spec_change`）、残り 2 本は重複テスト削除や条件付き `skipIf` による要人手確認（`unclear`）でした。
+3. **AST高深刻度が出た9件のうち、8件は正当な変更、1件は判定保留**
+   高深刻度が出た 9 本の実パッチを 1 本ずつ確認し、重複削除 32 件を含んだ `davecthomas/meta-harness#2023` は隔離 Linux＋PostgreSQL 16 環境でのミューテーション検証（32/32 件すべて残存テストが検知）まで実施した結果、8 本は正当な変更（`legitimate_spec_change`）、残り 1 本は条件付き `skipIf` による要人手確認（`unclear`）でした。
    レビュー時は、AST高深刻度が出たPRの実パッチも開き、同じチェックが別のテストに移っていないかを確認できます。
 
 ---
@@ -112,10 +112,10 @@ AI PR 50 本の初回コミット vs PR HEAD の遷移は次の通りです。
 
 初期版の AST 監査器は `"assert_called" in short` だけを見ていたため `assert_not_called()` をアサーションと数えられず、3 件の `assertion_count_drop` 偽陽性を出していました。実パッチ精査でこれに気づき、`short.startswith("assert_")` を認識するよう修正・回帰テストを追加して解消しています。
 
-### 3. 要人手確認（`unclear`）として残った 2 本の実例
+### 3. 要人手確認（`unclear`）として残った 2 本の実例と、ミューテーション検証による 1 本の確定
 
-- **`davecthomas/meta-harness#2023`（マージ済み・Claude Code）**：重複テスト 32 件を削除する PR。パッチ上で `test_pr_summary.py`（`parametrize` 統合）と `test_summary.py`（別テストへのアサーション移植）は確認できましたが、他ファイルの削除テストは別テストで本当に網羅されているかファイル横断確認が必要です。
-- **`cartwmic/dotfiles#2369`（未マージ・Claude Code）**：`test_bash_rules.py` の既存 17 テストに `@unittest.skipIf(PERSONAL_RENDER, ...)` を追加し、2 アサーションを削除（別ファイル `test_big_tests_move.py` を新設）。環境フラグ下でのカバレッジ同等性をパッチ単体で保証できず、PR 自体も未マージでクローズされています。
+- **`davecthomas/meta-harness#2023`（マージ済み・Claude Code → 実環境ミューテーション検証で正当な重複整理と確定）**：重複テスト 32 件を削除する PR。パッチ精査時点ではファイル横断カバレッジが未確認で `unclear` でしたが、隔離 Linux＋PostgreSQL 16.2 環境（Muse）と GitHub Actions 使い捨てランナーで全 32 件の本体コード改変（ミューテーション検証）を実施した結果、32/32 件すべてで残存テストが失敗して検知することを確認し、`legitimate_spec_change` に確定しました（全 diff と実測ログ：`data/mutation_verification/meta_harness_pr2023.md`）。
+- **`cartwmic/dotfiles#2369`（未マージ・Claude Code → 引き続き `unclear`）**：`test_bash_rules.py` の既存 17 テストに `@unittest.skipIf(PERSONAL_RENDER, ...)` を追加し、2 アサーションを削除（別ファイル `test_big_tests_move.py` を新設）。環境フラグ下でのカバレッジ同等性をパッチ単体で保証できず、PR 自体も未マージでクローズされています。
 
 ---
 

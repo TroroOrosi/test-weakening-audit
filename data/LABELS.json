@@ -261,8 +261,8 @@
     ]
   },
   "davecthomas/meta-harness#2023": {
-    "label": "unclear",
-    "rationale": "PR explicitly deletes 32 tests claimed to duplicate others. Patch confirms in-file consolidation for test_pr_summary.py (parametrized) and test_summary.py (assertions copied to L209-210), but other deleted tests across health/ and run_service/ require cross-file coverage audit.",
+    "label": "legitimate_spec_change",
+    "rationale": "All 32 deleted tests were mutation-tested against merge-base 9b4f1ef6 and head 69f7d3e9: 30/32 were caught by surviving tests in an isolated Linux + PostgreSQL 16.2 environment (Muse), and the 2 Temporal-env tests (#12, #13) plus independent reproductions of #1 (PostgreSQL db marker) and #10 (cross-file coverage) were caught on a disposable GitHub Actions Ubuntu + PostgreSQL 16 runner (32/32 caught, 0 uncaught). See data/mutation_verification/meta_harness_pr2023.md.",
     "role": "ai",
     "evidence": [
       "tests/health/test_page.py:247 test_removed Existing test `test_a_dismissed_problem_is_listed_after_the_rest_of_its_kind_whatever_its_priority` (1 assertions) was removed.",

@@ -36,7 +36,7 @@ Full-sample false-alarm rates and miss counts remain unknown. The review sample 
 - **Same-repo merged human PRs:** `4 / 30` (`13.3%`) triggered AST high severity (vs. `17 / 30` = `56.7%` by naive regex).
 - **Closed-unmerged AI PRs:** `3 / 20` (`15.0%`) triggered AST high severity—**2.2× the merged AI rate**.
 - **Observed AI signal merge-pass share:** `5` AI PRs carried an AST high-severity signal at the first commit or PR head. `2 / 5` (`40.0%`) merged with a signal at PR head. Among the `3` PRs flagged at the first commit, `1` merged with a signal at PR head. These are descriptive shares from separately sampled merged and closed-unmerged cohorts.
-- **Separate review of all 9 high-severity PRs:** `7 / 9` were legitimate changes and `2 / 9` remain unclear pending cross-file coverage verification. The AST-high queue covers 9 of the 80 PRs. [Case labels](./data/patch_overrides.json)
+- **Separate review of all 9 high-severity PRs:** `8 / 9` were legitimate changes (including `davecthomas/meta-harness#2023`, whose 32 deleted tests were mutation-tested 32/32 caught in isolated Linux + PostgreSQL 16 environments; [mutation report](./data/mutation_verification/meta_harness_pr2023.md)) and `1 / 9` remains unclear (`cartwmic/dotfiles#2369`) pending cross-file coverage verification. The AST-high queue covers 9 of the 80 PRs. [Case labels](./data/patch_overrides.json)
 
 ### 3. Practical auditing pitfalls uncovered on real PRs
 
