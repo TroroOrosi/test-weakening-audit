@@ -11,7 +11,9 @@
 - 環境構築: 成功（git clone 可、uv で依存関係導入、PostgreSQL 16.2 を環境内で起動し db マーカーのテストも実行）
 - 変更前テスト（検証スコープ39ファイル、env依存81件を除く）: 1,454 passed / 1 failed / 2 errors / 81 deselected
 - 変更後テスト（同スコープ）: 1,419 passed / 1 failed / 81 deselected
-- 削除テスト32件の内訳: **残ったテストが気づいた 30 件 / 気づかなかった 0 件 / 判定できない 2 件**
+- 削除テスト32件の最終結果: **残ったテストが気づいた 32 件 / 気づかなかった 0 件 / 判定できない 0 件**
+  - Muse の Linux 環境で 30 件。Temporal が起動せず残った #12・#13 は GitHub Actions で確認（§6）。2つの環境の両方で確かめたのは #1 と #10 の 2 件で、残りの 30 件は、それぞれ1つの環境で1回の確認。
+  - §1〜§5 は、Muse の環境での結果をそのまま載せている。
 
 判定方法: 削除されたテストが守っていた動作を本体コード `src/meta_harness/` の1か所でわざと壊し、まず変更前でその削除対象テストが FAIL することを確認し、次に同じ壊し方を変更後に入れて、残っているテスト（下記スコープ）が FAIL して気づくかを確認した。壊した変更は1件ごとに `git checkout` で戻し、`git status --porcelain -- src tests` が空であることを確認した。
 
@@ -1100,9 +1102,9 @@ index 3b2e0eb1..e5452422 100644
   - 失敗したテスト（--maxfail=3 で打ち切り）: `tests/trackers/test_add_section.py::test_the_jira_adapter_appends_the_section_as_a_jira_heading`, `tests/trackers/test_jira.py::test_issues_epics_comments_and_sections_are_sent_in_wiki_markup`, `tests/trackers/test_jira.py::test_a_section_added_to_a_description_muxxy_wrote_in_markdown_stays_in_markdown`
 - 判定: **残ったテストが気づいた**
 
-## 5. まとめ
+## 5. まとめ（Muse の環境での結果）
 
-- 32件中、残ったテストが気づいたもの 30 件、気づかなかったもの 0 件、判定できないもの 2 件（上記スコープ内での判定）。
+- 32件中、残ったテストが気づいたもの 30 件、気づかなかったもの 0 件、判定できないもの 2 件（上記スコープ内での判定。#12・#13 の2件は §6 で確認）。
 - 「気づかなかった」件は、その壊し方に対しては削除によって検証の穴が生じたことを意味する。ただし壊し方は各テストの守る動作に的を絞った1か所であり、別の壊し方では残存テストが気づく可能性は否定できない。
 - 作業用 clone・スクリプト・生結果は `~/workspace/pr2023-verify/` 配下（`before/`、`after/`、`spec.py`、`run_mutations.py`、`results.json`、`baseline_before.log`、`baseline_after.log`）。
 
@@ -1124,7 +1126,7 @@ index 3b2e0eb1..e5452422 100644
 
 ### 最終集計（全 32 件）
 
-- **残ったテストが気づいた（重複確認済み）: 32 / 32 件**（Muse 隔離 Linux 30 件 + GitHub Actions 補完 2 件、うち DB・ファイル横断の 2 件を独立再現）
+- **残ったテストが気づいた: 32 / 32 件**（Muse 隔離 Linux 30 件 + GitHub Actions 補完 2 件。両方の環境で確かめたのは #1・#10 の 2 件だけ）
 - **気づかなかった: 0 / 32 件**
 - **判定できない: 0 / 32 件**
 
